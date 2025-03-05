@@ -109,7 +109,7 @@ foothr = false # show or hide horizontal rule above footer
 
 title_separator = "|"  # Separator between title and title_addition, set as |, -, _, etc
 title_addition = "Thoughts about Programming and Life" # a default value for title addition (for SEO aim for 50-70 characters including the title and separator 'Abridge | title_addition')
-author = "Jake G" # Put Your Name here
+author = "Bhavani Shankar" # Put Your Name here
 keywords = "Programming, Rust, Philosophy, Spirituality" # used for the primary site index
 banner = "banner.png" # Used as default image for OpenGraph/Twitter if page specific image is undefined.
 twitter_meta = "your-user-name" # for SEO: twitter:site and twitter:creator
