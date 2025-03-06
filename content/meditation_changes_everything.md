@@ -2,7 +2,7 @@
 date = 2024-12-15T00:00:00Z
 description = "My experiences and scientific studies on this form of mental training."
 draft = false
-title = "Meditation changes Everything"
+title = "Meditation changes everything"
 updated = 2025-01-01T15:00:00Z
 
 [extra]
