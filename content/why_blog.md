@@ -7,8 +7,8 @@ updated = 2024-11-01T15:00:00Z
 
 [extra]
 keywords = "Philosophy"
-math = true
-math_auto_render = true
+math = false
+math_auto_render = false
 series = "Philosophy"
 toc = true
 
@@ -24,8 +24,12 @@ The earliest known cave paintings date back to 50,000 BC. Some people around tha
 
 Marcus Aurelius one of the most powerful and loneliest humans on this planet wrote a personal dairy. He ordered it to be destroyed after his death. But the people saw wisdom in those writings and published them instead. It became the best seller "Meditations".
 
-Extreme examples for sure. But, the same emotion of self-expression that's telling me to write this blog. So, my imperfect attempts at pursuing this interest will continue.
+Extreme examples for sure. But, the same emotion of self-expression is telling me to write this blog. So, my imperfect attempts at pursuing this interest will continue.
 
 ## Staying AI free
 
-Keeping aligned to this theme, I will write freely without the assistance of LLMs or a grammar checker. I am excited to know what all things I will write about.
+In aligning to this theme, I will write freely and imperfectly without the assistance of LLMs or a grammar checker. I am excited to know what all things I will write about.
+
+## What will I write about?
+
+My interests include philosophy, science, mathematics and technology. I live a minimalistic life in the mountains and write computer programs. So, you can expect blog posts on these topics.

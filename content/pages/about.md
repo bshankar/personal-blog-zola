@@ -4,10 +4,11 @@ path = "about"
 template = "pages.html"
 title = "About"
 +++
-This site provides a demo for the [abridge theme](https://github.com/Jieiku/abridge) for [Zola](https://www.getzola.org/) the static site generator.
 
-Abridge was created by [Jake G (jieiku)](https://github.com/Jieiku) to be fast and lightweight, using semantic html, a class-light [abridge.css](https://github.com/Jieiku/abridge.css), and No Mandatory JS.
+Hello there!
 
-Nearly half of the existing Zola MIT themes were inspiration for features and design of this theme.
+I am an Indie hacker with a masters degree in Physics. My interests include programming in Rust, philosophy, science and mathematics. I am semi-retired and living a simple life in the mountains. I also explore spirituality and meditation. I lean towards Buddhism. I am a proponent of ethical, private technologies and services that create abundance for all beings on this planet.
 
-Abridge is licensed under the [MIT license](https://opensource.org/licenses/MIT).
+I am a vegetarian who is opposed to factory farming of animals. Though I believe you can be in a symbiotic and compassionate relationship with animals. You just have to keep each other happy and exchange resources to survive in harsh conditions.
+
+This site is powered by [abridge theme](https://github.com/Jieiku/abridge) for [Zola](https://www.getzola.org/) the static site generator. Thanks to Jake G for creating such a lightweight and fast theme with optional Javascript.
