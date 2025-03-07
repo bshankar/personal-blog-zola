@@ -5,7 +5,9 @@ template = "pages.html"
 title = "About"
 +++
 
-Hello there!
+![Profile picture](/images/profile_photo.jpg)
+
+Hello there 👋!
 
 I am an Indie hacker with a masters degree in Physics. My interests include programming in Rust, philosophy, science and mathematics. I am semi-retired and living a simple life in the mountains. I also explore spirituality and meditation. I lean towards Buddhism. I am a proponent of ethical, sustainable and privacy preserving technologies that create abundance for all beings on this planet.
 
