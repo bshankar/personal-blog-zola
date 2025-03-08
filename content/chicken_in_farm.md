@@ -17,33 +17,33 @@ tags = [
 ]
 +++
 
-This post is not about animal cruelty. It is a thought experiment about the human condition that goes like this:
+Consider a thought experiment that says a lot about the human condition:
 
-> Imagine you wake up one day in a farm as a chicken. You don't have any memories as a human, but you are intelligent. Observing the world around you, you start wondering about the meaning of your existence. There is a boundary beyond which you can't go exploring. There is a really powerful being (a human) taking care of you.
-> You ask yourself why is he taking care of me. There are two possibilities:
-> 1. The human is benevolent. He has an abundance of resources and is sharing some with you out of kindness.
-> 2. The human has a malevolent intent for the future. He is raising you for his own selfish purpose.
+> Imagine waking up as a chicken in a farm. You don't have any memories as a human, but you are intelligent. Observing the world around you, you start wondering about the meaning of your existence. You see a fence beyond which you cannot leave. There is a really powerful being (a human) taking care of you. Let's call him Bob. Who is bob and what does he want?
+> 1. Bob is a kind being sharing his abundance of resources with you.
+> 2. Maybe he is evil. Bob is probably just using you for a cause.
 >
->
-> But there is no way to know which is true. So which theory should it believe and discuss with other chickens?
+> You have no idea which of these two hypotheses is likely to be true. What should you believe and talk to your friends about?
 
-Our life is also the same. We wake up one day, look around and ponder our existence. There's a planet full of life and a vast empty space beyond. Most of us don't see a creator(s). Only natural forces acting on everything around.
+Our circumstances in this universe is the same too. We wake up one day, look around and ponder our existence. A planet full of life and a vast empty space tingles our imagination. We see nature and powerful forces like gravity.
 
 ## Pragmatic beliefs
 
-Let's go back to the chicken. In the absence of evidence to increase the probability of (1) or (2). It has 3 choices of belief:
-1. That the human is kind
-2. That the human is evil
-3. Do not believe either and stay skeptical of both ideas.
+Let's go back to Chi the chicken (I just gave her a name). Chi has 3 belief choices:
+1. That bob is a compassionate being
+2. That bob has malevolent intentions
+3. Stay skeptical of either
 
-Let's examine (2). This is the objective truth, but the chicken can never prove it. It is also helpless in avoiding the human. So if the chicken beliefs in (2) it would live every day in hate and despair, and it will spread misery to others around it. So it's **a wrong view**.
+Let's examine (2) which is the objective truth. Chi does not know. But if she believed it, she would feel fear, hatred and helplessness every time Bob comes to feed her. Throughout her life, she would spread misery to her friends and family. So I would argue it is a **wrong worldview**.
 
-(3) is neutral to whatever emotions the chicken and its society are conditioned to experience. It's definitely better than (2).
+(3) is definitely an improvement over (2). Chi would live her life in doubt and its close friends - apathy and inaction.
 
-(1) is objectively false, but the chicken will not know until its final moments. But if adopts this view, it will feel bliss and gratitude each time the human brings it food. The chicken would spread happiness in its community. It would even be healthier and a better food for the human - resulting in the best outcome for all beings given its limited capabilities. So, it's **the right view**.
-
-There's an often neglected aspect of the right view. Blind optimism and denying truth is harmful. Pragmatic beliefs come into play only in the absence of evidence. We have to set our ego aside and keep an **open mind** to accept new evidence as it presents itself.
+We know (1) is false. But if chi adopts this view, she will feel gratitude each time the bob brings her food. Throughout her life, she would spread news about how kind bob was today. Her friends dance in joy. Chi asks herself what if she was wrong. She knows she can't escape bob. When the day comes, she will have to fulfil whatever purpose bob had for her. There is no use sweating it now.
 
 ## Conclusion
 
-Similarly adopting a worldview full of optimism, kindness and trust will keep everyone happy most of the time. Be that optimistic chicken. It is okay to be slaughtered and have lived a lie as long as it was happy and fulfilling.
+This is the **right view**. Chi didn't know her fate until her very last moments. She died living a lie, but she enjoyed her life thoroughly and minimized suffering for everybody around her.
+
+The future that's awaiting us is probably not so terrible. Or maybe it is worse. Who knows? Let's be optimistic, compassionate and trusting. It's okay to be wrong sometimes.
+
+This doesn't mean deny the truth and be blindly optimistic. Pragmatic beliefs are needed in the absence of evidence. We have to set our ego aside and keep an **open mind**. The truth can present itself anytime.
