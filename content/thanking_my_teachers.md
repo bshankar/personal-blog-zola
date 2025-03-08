@@ -21,9 +21,9 @@ Often by luck we meet extraordinary teachers. They imbue you with confidence and
 
 ## Santosh sir
 
-When the funding ran out for my research project after my masters degree, I was hopeless and lost looking for alternate career options. That's when I joined a free coding bootcamp run by Santosh. He kickstarted my career in web development. Meeting a vibrant community led by him started to heal me from chronic depression. I made lots of friends.
+When the funding ran out for my research project after my master’s degree, I was hopeless and lost looking for alternate career options. That's when I joined a free coding bootcamp run by Santosh. He kick started my career in web development. Meeting a vibrant community led by him started to heal me from chronic depression. I made lots of friends.
 
-I was devasted to learn that he passed recently. I have lost one of the few human beings who both respected my choices and wanted me to have a better life than him.
+I was devastated to learn that he passed recently. I have lost one of the few human beings who both respected my choices and wanted me to have a better life than him.
 
 ## 11th and 12th grade
 
