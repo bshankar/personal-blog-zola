@@ -8,14 +8,12 @@ title = "Being a chicken in a farm"
 keywords = "Philosophy, Meditation, Wellness"
 math = false
 math_auto_render = false
-series = "Meditation"
 toc = true
 
 [taxonomies]
 tags = [
-    "Philosophy",
-    "Meditation",
-    "Wellness",
+    "philosophy",
+    "wellness",
 ]
 +++
 

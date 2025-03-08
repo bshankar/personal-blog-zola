@@ -9,14 +9,12 @@ updated = 2025-01-01T15:00:00Z
 keywords = "Meditation, Wellness, Gratitude"
 math = false
 math_auto_render = false
-series = "Meditation"
 toc = true
 
 [taxonomies]
 tags = [
-    "Meditation",
-    "Wellness",
-    "Gratitude"
+    "meditation",
+    "wellness",
 ]
 +++
 

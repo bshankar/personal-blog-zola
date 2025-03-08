@@ -9,12 +9,11 @@ updated = 2024-11-01T15:00:00Z
 keywords = "Philosophy"
 math = false
 math_auto_render = false
-series = "Philosophy"
 toc = true
 
 [taxonomies]
 tags = [
-    "Philosophy",
+    "philosophy",
 ]
 +++
 
