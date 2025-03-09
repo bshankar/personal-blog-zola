@@ -6,15 +6,15 @@ title = "Meditation changes everything"
 updated = 2025-01-01T15:00:00Z
 
 [extra]
-keywords = "Meditation, Wellness, Gratitude"
+keywords = "Meditation, Wellness"
 math = false
 math_auto_render = false
 toc = true
 
 [taxonomies]
 tags = [
-    "meditation",
-    "wellness",
+    "Meditation",
+    "Wellness",
 ]
 +++
 

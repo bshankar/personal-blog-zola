@@ -6,7 +6,7 @@ title = "Buddhabrot fractal in Rust"
 updated = 2025-03-05T15:00:00Z
 
 [extra]
-keywords = "Programming, Rust"
+keywords = "Coding, Rust"
 math = true
 math_auto_render = true
 series = "Rust"
@@ -14,7 +14,7 @@ toc = true
 
 [taxonomies]
 tags = [
-    "Programming",
+    "Coding",
     "Rust",
 ]
 +++

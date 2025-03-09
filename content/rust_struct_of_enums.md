@@ -5,16 +5,16 @@ draft = false
 title = "Designing effective types in Rust"
 
 [extra]
-keywords = "Programming, Rust"
+keywords = "Coding, Rust"
 math = false
 math_auto_render = true
-series = "rust"
+series = "Rust"
 toc = true
 
 [taxonomies]
 tags = [
-    "programming",
-    "rust",
+    "Coding",
+    "Rust",
 ]
 +++
 

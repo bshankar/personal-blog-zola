@@ -13,7 +13,7 @@ toc = true
 
 [taxonomies]
 tags = [
-    "philosophy",
+    "Philosophy",
 ]
 +++
 

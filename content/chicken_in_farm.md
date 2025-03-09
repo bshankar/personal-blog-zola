@@ -5,15 +5,15 @@ draft = false
 title = "Being a chicken in a farm"
 
 [extra]
-keywords = "Philosophy, Meditation, Wellness"
+keywords = "Philosophy, Wellness"
 math = false
 math_auto_render = false
 toc = true
 
 [taxonomies]
 tags = [
-    "philosophy",
-    "wellness",
+    "Philosophy",
+    "Wellness",
 ]
 +++
 
