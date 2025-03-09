@@ -1,7 +1,7 @@
 +++
 date = 2025-03-09T00:00:00Z
 description = "One principle that determines which type pattern is better."
-draft = true
+draft = false
 title = "Designing effective types in Rust"
 
 [extra]
