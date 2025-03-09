@@ -8,7 +8,7 @@ title = "Designing effective types in Rust"
 keywords = "Programming, Rust"
 math = false
 math_auto_render = true
-series = "Rust"
+series = "rust"
 toc = true
 
 [taxonomies]
