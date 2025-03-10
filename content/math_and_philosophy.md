@@ -40,13 +40,23 @@ All of these are different ways to represent the same value even though they loo
 
 Another common example is calculus. It was developed by both Newton and Leibniz at the same time in different parts of the world. Leibniz used `infinitesimals` (infinitely small numbers) while Newton used the concept of limits and tangents to a curve to arrive at the same conclusions. Again it would take a genius to connect the two.
 
+## Math is infinite
+
+Kurt Godel shook the math world with his incompleteness theorems. We cannot know if a finite system of math is never complete, and we can never tell if it has a contradiction inside. Different systems of math can prove different mathematical truths but none of them can do all of them. Like the continuum hypothesis. We cannot know if there is an infinity between N and R.
+
 ## Glimpses of alien math
 
 We keep hearing things like an anonymous 4chan poster solved an open math problem using a previously unknown method. There is an abundance of amateur mathematicians who moved math ahead. We can get glimpses of alien math by studying self-taught mathematicians like Srinivasa Ramanujan. They only knew the basics. Everything else they invented on their own. So, we can see incredible amount of originality and difference in notation.
 
+## Strangeness in higher dimensions
+
+A sphere of n dimensions can poke out of a box.
+
 ## What might alien math be like?
 
 > There are more things in heaven and hell than dreamt of in philosophy.
+
+We have issues imagining 4 and higher dimensions. But aliens might be able to? What kind of structures will they come up with?
 
 Can they perceive the world with all its quantum weirdness or large scales in the universe? How many fingers they have? How many dimensions of space do they perceive? Can they write in 3 dimensions? What kinds of geometry can they visualize and see in everyday life? Would their laws of logic be the same?
 
