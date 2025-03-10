@@ -3,6 +3,7 @@ date = 2025-03-09T00:00:00Z
 description = "One principle that determines which type pattern is better."
 draft = false
 title = "Designing effective types in Rust"
+updated = 2025-03-10T00:00:00Z
 
 [extra]
 keywords = "Coding, Rust"
@@ -46,7 +47,7 @@ struct Worker {
 }
 ```
 
-How do we define a data type for a person who can be any of these 3 types? Two ways come to mind.
+How do we define a data type for a person who can be any of these 3 types? Three ways come to mind.
 
 ## Outer struct
 
@@ -84,45 +85,129 @@ To avoid this issue, we can write the person type using an Enum instead. Using t
 
 ```rust
 enum Person {
-  P(Professor),
-  S(Student),
-  W(Worker),
+  Professor(Professor),
+  Student(Student),
+  Worker(Worker),
 }
 ```
 
 ## Which is better?
 
-Though our enum looks perfect so far, a hidden cost emerges from it - a verbose API. The struct has no nesting and can be directly stored in an SQL database. Using the enum requires pattern matching.
+Though our outer enum looks perfect, a hidden cost emerges from it - a verbose API. The outer struct has no nesting and can be directly stored in an SQL database. Using the enum requires pattern matching.
 
 ```rust
-fn update_name(person: &mut Person, email: &str) -> Result<(), PersonError> {
-  match Person {
-    Person::P(professor) => {
-      professor.email = email.clone();
-      Ok(())
-    },
-    Person::S(student) => {
-      student.email = email.clone();
-      Ok(())
-    },  
-    Person::S(worker) => {
-      Err(PersonError::new())
-    },
-  }
-}
-```
+// Constructing a person
+let person = Person::Professor(Professor {
+  id: 0,
+  email: "joe@example.gov",
+  department: Department::Sciences(ScienceSubject {
+    id: 0,
+    name: "Computer Science",
+    labs: Vec<Lab>,
+    ...
+  })
+});
+
+// accessing a field in person enum like email
+let email = match person {
+    Person::Student(Student { email, .. }) | Person::Professor(Professor { email, .. }) => {
+        Some(email)
+    }
+    Person::Worker(worker) => None,
+};
+
 When we compare the above to:
 
 ```rust
-fn update_name(person: &mut Person, email: &str) {
-  // validation of person type is optional
-  person.email = Some(email)
+// Constructing a person
+let person = Person {
+  id: 0,
+  person_type: PersonType::Professor,
+  email: Some("joe@example.gov"),
+  department: Department {
+    id: 0,
+    name: "Computer Science",
+    labs: Vec<Lab>,
+    ...
+  })
+});
+
+// accessing a field in person enum like email
+let email = person.email;
+```
+See how terse using the struct can be? The mixed approach has all the benefits of outer enum and is less verbose.
+
+## Mixed approach
+
+There is another strict type we can construct for this problem - extract the common fields into a struct and rewrite the data types as follows:
+
+```rust
+struct StudentPart {
+  email: String,
+  courses: Vec<Course>,
+}
+
+struct ProfessorPart {
+  email: String,
+  department: Department,
+}
+
+struct WorkerPart {
+  job: Job
+}
+
+enum PersonType {
+  Professor(ProfessorPart),
+  Student(StudentPart),
+  Worker(WorkerPart),
+}
+
+struct Person {
+  id: i64,
+  name: String,
+  person_type: PersonType
 }
 ```
-See how terse using the struct can be?
+
+## Updating fields in mixed approach
+
+The mixed approach has gotten a bit non-trivial. So, it is useful to think about the correct approach of implementing methods on it. I use `traits` for shared behaviors like updating a common field like email.
+
+```rust
+// Use type implementation for unique fields
+impl Person {
+  fn update_name(&mut self, name: &str) {
+    self.name = name;
+  }
+}
+
+// email is shared by both Professor and Student so we can
+// use a trait for common behavior across shared fields
+trait EmailUpdate {
+  fn update_email(&mut self, email: &str);
+}
+
+impl EmailUpdate for StudentPart {
+  fn update_email(&mut self, email: &str) {
+    self.email = email;
+  }
+}
+
+impl EmailUpdate for ProfessorPart {
+  fn update_email(&mut self, email: &str) {
+    self.email = email;
+  }
+}
+
+// Add implementations for other fields in StudentPart, ProfessorPart, WorkerPart
+// in a similar way.
+// ...
+```
+
+If there were more attributes like `email` which are shared between `StudentPart` and `ProfessorPart`, I would consider segregating them into a struct and an inner enum too like we did with `Person`.
 
 ## Conclusion
 
-I prefer the enum when creation of the `Person` type is not controlled and can happen anywhere. E.g. public APIs of a crate, forms, and common parts of a large crate. For use cases like fetching an external API and caching the result in a database, I lean towards the struct.
+I prefer the mixed approach for `Person` type when it constructed and updated in many places without control. E.g. public APIs of a crate, forms, and common parts of a large crate etc. For small localized use like fetching an external API and caching the result in a database, I lean towards the flat struct. Shoutout, and thanks to [Dusty Pomerleau](https://fosstodon.org/@dpom/114137155082009913) for being kind enough to suggest some corrections.
 
-This principle of balancing strict types with API convenience requires careful thought for each use case.
+This principle of balancing strict types with API convenience requires careful thought for each use case. 
