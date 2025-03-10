@@ -177,7 +177,7 @@ The mixed approach has gotten a bit non-trivial. So, it is useful to think about
 // Use type implementation for unique fields
 impl Person {
   fn update_name(&mut self, name: &str) {
-    self.name = name;
+    self.name = name.to_owned();
   }
 }
 
@@ -189,13 +189,13 @@ trait EmailUpdate {
 
 impl EmailUpdate for StudentPart {
   fn update_email(&mut self, email: &str) {
-    self.email = email;
+    self.email = email.to_owned();
   }
 }
 
 impl EmailUpdate for ProfessorPart {
   fn update_email(&mut self, email: &str) {
-    self.email = email;
+    self.email = email.to_owned();
   }
 }
 
