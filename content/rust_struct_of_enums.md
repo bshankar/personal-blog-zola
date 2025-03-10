@@ -115,6 +115,7 @@ let email = match person {
     }
     Person::Worker(worker) => None,
 };
+```
 
 When we compare the above to:
 
