@@ -1,0 +1,11 @@
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: local("JetBrains Mono"), local("JetBrains-Mono"), local("JetBrainsMono"), local("JetBrainsMono-Regular"), local("JetBrainsMono-Regular"), url("fonts/JetBrainsMono-Regular.woff2");//latin regular
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: local("JetBrains Mono Italic"), local("JetBrains-Mono-Italic"), local("JetBrainsMono-Italic"), url("fonts/JetBrainsMono-Italic.woff2");//latin italic
+    font-style: italic;
+    font-display: swap;
+}
