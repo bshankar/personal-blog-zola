@@ -15,6 +15,7 @@
  *   I measured the least Cumulative Layout Shift with: Roboto, Lato, Arimo
  *****************************************************************************/
 @use "fonts/Lato";
+@use "fonts/Roboto";
 @use "fonts/JetBrains_Mono";
 
 /******************************************************************************
@@ -1569,4 +1570,8 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
   .z-key.z-json {
     color: var(--h4);
   }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  /* font-family: Roboto; */
 }

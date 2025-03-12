@@ -14,15 +14,18 @@ toc = true
 
 Strings can get a bit overwhelming for beginners. I have learned some usage patterns for strings that make them straightforward.
 
-## Pass string reference
+## Value
 
-```rust
-/// Returns the longest string among a and b
-fn longer(a: String, b: String) -> String {
-  if a.len() > b.len() {
-    a.clone()
-  } else {
-    b.clone()
-  }
-}
-```
+Usage by value is very simple.
+
+## Reference
+
+## Cow
+
+## Lifetimes
+
+## Iterating
+
+## Splitting
+
+## Pattern matching (Prefix, suffix)
