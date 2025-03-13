@@ -1,5 +1,5 @@
 +++
-date = 2025-04-10T00:00:00Z
+date = 2025-03-13T00:00:00Z
 description = "The answer to this problem is so surprising that it has lingered in my mind for decades. Try to solve it before looking at the answer. How would you explain the solution intuitively?"
 draft = false
 title = "Easy math puzzle with an unbelievable answer"
