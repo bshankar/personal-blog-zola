@@ -17,7 +17,7 @@ tags = [
 ]
 +++
 
-Conversations is a really awesome. It is a secure, private and decentralized chat app. There is no privacy invading ads company like meta running the service. I was sold and wanted to try it out with my family. Only one small issue - conversations costs ₹550 in the play store. People don't like paying for software in our country. They would say:
+Conversations is really awesome. It is a secure, private and decentralized chat app. There is no privacy invading ads company like meta running the service. I was sold and wanted to try it out with my family. Only one small issue - conversations costs ₹550 in the play store. People don't like paying for software in our country. They would say:
 
 > "I can eat for a week with 500 rupees. Let meta have my data and give me WhatsApp for free."
 
