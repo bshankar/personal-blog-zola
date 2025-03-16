@@ -1,5 +1,5 @@
 +++
-date = 2025-03-20T00:00:00Z
+date = 2025-03-16T00:00:00Z
 description = "A painful experience to learn from. Why open source needs to invest more in design and UX."
 draft = false
 title = "Moving my family to conversations (XMPP)"
