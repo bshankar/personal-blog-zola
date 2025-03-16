@@ -19,7 +19,7 @@ tags = [
 
 Consider a thought experiment that says a lot about the human condition:
 
-> Imagine waking up as a chicken in a farm. You don't have any memories as a human, but you are intelligent. Observing the world around you, you start wondering about the meaning of your existence. You see a fence beyond which you cannot leave. There is a really powerful being (a human) taking care of you. Let's call him Bob. Who is bob and what does he want?
+> Imagine waking up as a chicken in a farm. You don't have any memories as a human, but you are intelligent. Observing the world around you, you start wondering about the meaning of your existence. You see a fence beyond which you cannot leave. There is a really powerful being (a human) taking care of you. Let's call him Bob. Who is Bob and what does he want?
 > 1. Bob is a kind being sharing his abundance of resources with you.
 > 2. Maybe he is evil. Bob is probably just using you for a cause.
 >
@@ -30,15 +30,15 @@ Our circumstances in this universe is the same too. We wake up one day, look aro
 ## Pragmatic beliefs
 
 Let's go back to Chi the chicken (I just gave her a name). Chi has 3 belief choices:
-1. That bob is a compassionate being
-2. That bob has malevolent intentions
+1. That Bob is a compassionate being
+2. That Bob has malevolent intentions
 3. Stay skeptical of either
 
 Let's examine (2) which is the objective truth. Chi does not know. But if she believed it, she would feel fear, hatred and helplessness every time Bob comes to feed her. Throughout her life, she would spread misery to her friends and family. So I would argue it is a **wrong worldview**.
 
 (3) is definitely an improvement over (2). Chi would live her life in doubt and its close friends - apathy and inaction.
 
-We know (1) is false. But if chi adopts this view, she will feel gratitude each time the bob brings her food. Throughout her life, she would spread news about how kind bob was today. Her friends dance in joy. Chi asks herself what if she was wrong. She knows she can't escape bob. When the day comes, she will have to fulfil whatever purpose bob had for her. There is no use sweating it now.
+We know (1) is false. But if chi adopts this view, she will feel gratitude each time the Bob brings her food. Throughout her life, she would spread news about how kind Bob was today. Her friends dance in joy. Chi asks herself what if she was wrong. She knows she can't escape Bob. When the day comes, she will have to fulfil whatever purpose Bob had for her. There is no use sweating it now.
 
 ## Conclusion
 
