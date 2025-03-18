@@ -380,6 +380,9 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
     @if $syntax {
       @if $syntax-mode == "auto" {
         @include colors-syntax.syndark($syntax-dark...);
+        .invertible-image {
+          filter: invert(1) brightness(0.67)
+        }
       }
     }
   }
@@ -1570,8 +1573,4 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
   .z-key.z-json {
     color: var(--h4);
   }
-}
-
-h1, h2, h3, h4, h5, h6 {
-  /* font-family: Roboto; */
 }
