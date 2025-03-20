@@ -1,50 +1,84 @@
 +++
-date = 2025-03-18T00:00:00Z
-description = "Playing with some thought experiments about universes, simulations and reality"
-draft = true
+date = 2025-03-20T00:00:00Z
+description = "An insane puzzle about universes within universes, simulations and reality"
+draft = false
 title = "Strange paradoxes of recursive universes"
 
 [extra]
-keywords = "Math, Philosophy"
-math = true
+keywords = "Math, Paradox"
+math = false
 math_auto_render = true
 toc = true
 
 [taxonomies]
 tags = [
     "Math",
-    "Philosophy",
+    "Paradox",
 ]
 +++
 
-In the famous science fiction TV show, Rick and Morty, Rick is a genius scientist who powers his spaceship with a specialized battery. The battery contains a universe inside. He travels into this universe and teaches the intelligent human-like life forms there about a cycle generator - a device that generates power for their own use and draws a fraction of this power into his battery. In this way, the battery becomes an unlimited source of electricity.
+I couldn't believe my own answer to this puzzle. After thinking hard to disprove it, I finally understood it.
 
-The universe inside Rick's battery evolved to be a different world from our own. What if the battery contains a perfect clone of our universe at this exact moment? It would behave in the exact same way. For instance, if Rick takes off his shirt, the Rick inside the battery would do the same.
+> Imagine being in a large box with your box lying on the floor beside you. Your box contains a smaller copy of you and a smaller box inside and so on ad infinitum. You reach your hand into your box and pull out the smaller box. As you do this, you see a bigger hand coming from above and taking your box. Note that all the infinite copies of you have done the same. The boxes and the hands can pass through each other. So, there are no collisions.
+>
+> Then, you put the box in your hand on the floor where the old box was. Where is your box now?
 
-## Wait a minute -
+{{ img(src="/images/boxes.svg" class="invertible-image") }}
 
-The universe inside the battery would contain a battery too. And that battery would contain a Rick too. So, we have created an infinitely recursive universe with a battery inside a battery inside a battery and so on. Rick can use his spaceship to travel inside the battery anywhere including the inner batteries and universes. One day he asks himself:
+In this picture, your box is colored. The box that you pulled out is shown with a thick border. Dots indicate that the pattern continues forever.
 
-> Am I inside the battery too? How do I find out?
+## The solution
 
-## One possible answer
+As insane as this sounds, your box is now infinitely far away.
 
-Rick travels into the universe in his battery and brings back the inner battery. Note that this will automatically result in all the infinite Ricks doing the same. After he is back, if he finds that his original battery is gone, that means Rick from an outer universe took it. He is inside the battery. But the original creator of the battery (let's call him Rick prime) will end up with 2 batteries. Everyone else will have only one just like before.
+Let's derive the answer. To keep track, we will assign numbers to the boxes. Your box is 0. The boxes inside will be labeled `1, 2, 3, 4, ...`. You are inside the box -1. We label the outer boxes `-2, -3, -4, ...`. Here's what it looks like:
 
-## Getting even crazier
+{{ img(src="/images/boxes_numbered.svg" class="invertible-image") }}
 
-Imagine the perspective of a Rick somewhere deep in the battery. He now knows he's inside the battery, but is not aware of Rick 0 or how many outer batteries exist. He assumes there are infinite outer batteries.
+Let's use a simple notation to indicate that we can grab box 2 through box 1 (or that 2 is inside 1)
 
-Noting his battery as `0`, the batteries inside as `1, 2, 3, ...` and the outer batteries as `-1, -2, -3, ...` based on their depth. He goes and brings 2 to his universe. What is the result from his perspective?
+`
+[1] -> [2]
+`
 
-## Solution
+Then, the original configuration of the boxes looks like the following.
 
-We can give the same numbering to the Ricks and the universes. Rick `0` will go and bring back battery `2`. So universe `0` will now have battery `2`. Similarly, battery `4` will be in universe `2`, battery `0` will be in universe `-2` and so on. We can also construct a chain for odd numbered batteries.
+`
+... [-2] -> [-1] -> [0] -> [1] -> [2] -> [3] -> [4] -> [5] ...
+`
 
-``` Final result
-... -4 <- -2 <- 0 <- 2 <- 4 ... (even numbered batteries)
-... -5 <- -3 <- 1 <- 3 <- 5 ... (odd numbered batteries)
+You pulled box 1 into -1, 0 was pulled into -2, -1 was pulled into -3, -2 was pulled into -4 and so on. We can observe the emergence of two chains - one for odd numbers and one for even numbers. 
+
+`... [-5] -> [-3] -> [-1] -> [1] -> [3] -> [5] ... (odd numbers)`
+    
+`... [-6] -> [-4] -> [-2] -> [0] -> [2] -> [4] ... (even numbers)`
+
+And this is the final result. From your perspective, the even numbered boxes including your box are nowhere to be seen! 
+
+{{ img(src="/images/boxes_final.svg" class="invertible-image") }}
+
+We are left with a rather disturbing mystery. Are half of the boxes really gone and when exactly? Can't we just reverse our actions to get them back?
+
+## Resolving the mystery
+
+Being a recursive arrangement of boxes within boxes, the connections between boxes were constrained. To reach an inner box, you have to go through the boxes in the middle. So, if one of the boxes in the middle cannot be reached, you lose access to all the boxes inside it - exactly what has happened here. The moment you placed the smaller box on the floor and let it go, you ended up creating two parallel universes. By going inside or outside a box you cannot jump into the other universe.
+
+This concept is often encountered in data structures like linked lists. A linked list is a chain of nodes. Each node contains a number and the address of the next number. If you remember the starting node, you can keep jumping to the next node's address and see all the numbers. But, if you cut the linked list in the middle or take alternate nodes and link them together into 2 linked lists (like above), you cannot reach all nodes starting from any one node.
+
+## Simpler example
+
+Sometimes it helps to look at a smaller (finite) example. Imagine there are just 8 boxes.
+
+`[-4] -> [-3] -> [-2] -> [-1] -> [0] -> [1] -> [2] -> [3]`
+
+The first 2 boxes (-4, -3) are not moved. Both -2 and -3 will be inside -4. -2 has all the even boxes inside and -3 has all the odd boxes inside.
+
+``` End result
+[-4] -> [-2]  -> [0]  -> [2]
+  ↓  
+[-3] -> [-1] -> [1] -> [3]
 ```
-Rick (0) thinks about what has happened. His universe (0) has battery (2) which has battery (4) inside and so on. His outer batteries are `-2, -4, ...`. The odd numbered batteries and universes are nowhere to be found! So what happened to them, and where are they? Are they somehow infinitely far away?
 
-We have discovered an irreversible process in this reality. By doing this, we have split reality into two branches. The Ricks know that there are 2 branches but can never travel between them.
+Aha! The largest box still connects the odd and even numbered boxes. But, that connection were pushed away to infinity in our puzzle.
+
+This is a modified version of a puzzle created by [Michael Savage](https://puzzling.stackexchange.com/users/103791/michael-savage).
