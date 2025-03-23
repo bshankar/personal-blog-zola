@@ -1,24 +1,24 @@
 +++
 date = 2025-03-22T15:00:00Z
-description = "A bunch of recommended apps that I use daily"
+description = "Listing the bunch of apps which I use daily"
 draft = true
-title = "Listing all my default apps"
+title = "Chosen software - for reliablity and zero config"
 
 [extra]
 keywords = "Linux, Open Source, Android"
 math = false
 math_auto_render = true
 toc = true
-series = "Recommended Apps"
 
 [taxonomies]
 tags = [
     "Linux",
     "Open Source",
     "Android",
-    "Recommended Apps"
 ]
 +++
+
+Free software moves humanity forward and treats people compassionately, not as a product. This list contains my most favorite software that respects your privacy and security, without requiring you to spend hours configuring.
 
 I scour through and try a lot of linux distros, packages and apps. I arrived at these choices at the moment. As things change, I will post my updates to this list every few months.
 
@@ -26,15 +26,15 @@ I scour through and try a lot of linux distros, packages and apps. I arrived at 
 
 I am a huge fan of Nixos's declarative approach to configuring a system. In an ideal world I would be using it; but my internet is very slow and disk space is limited. So, I use arch with cachyos repositories.
 
-- Arch Linux ✅
+- Endeavour OS ✅
 - Nixos
 - Void Linux
 
 ## Web Browser
 
-- Zen browser ✅
 - Cachyos browser / librewolf
-- Chromium
+- Ungoogled Chromium
+- Zen browser ✅
 
 ## Commandline
 
