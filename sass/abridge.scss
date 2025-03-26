@@ -383,6 +383,9 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
         .invertible-image {
           filter: invert(1) brightness(0.67)
         }
+        .non-invertible-image {
+          filter: brightness(0.67)
+        }
       }
     }
   }

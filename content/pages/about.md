@@ -5,12 +5,12 @@ template = "pages.html"
 title = "About"
 +++
 
-![Profile picture](/images/profile_photo.jpg)
+{{ img(src="/images/profile_photo.jpg" alt="A guy wearing a t-shirt in outdoors in nature. The evening sun is falling on him." class="non-invertible-image") }}
 
-Hello there 👋!
+Hello there 👋
 
-I am an Indie hacker with a master’s degree in Physics. My interests include programming in Rust, philosophy, science and mathematics. I am semi-retired and living a simple life in the mountains. I also explore Buddhism and meditation. Furthermore, I am a proponent of ethical, sustainable and privacy preserving technologies that create abundance for all beings on this planet.
+Welcome to my tiny abode on the worldwide web. I am an Indie hacker with a master’s degree in Physics and many interests.
 
-I am a vegetarian who is opposed to factory farming of animals. Though I believe you can be in a symbiotic and compassionate relationship with animals. You just have to keep each other happy and exchange resources to survive in harsh conditions.
+You will find posts mostly about math, philosophy, sciences, computers and Buddhism. I am semi-retired and living a simple life in the mountains. I evangelize ethical, sustainable and compassionate technologies that create abundance for all beings on this planet.
 
-This site is powered by [abridge theme](https://github.com/Jieiku/abridge) for [Zola](https://www.getzola.org/) the static site generator. Thanks to Jake G for creating such a lightweight and fast theme with optional Javascript.
+Unless otherwise noted, all content is licensed under [CC BY SA](https://creativecommons.org/licenses/by-sa/4.0/) and all code under [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.en.html).
