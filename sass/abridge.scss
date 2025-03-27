@@ -1581,3 +1581,10 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
 .mw-25 {
   min-width: 25%;
 }
+
+.backlinks {
+    padding: 0.5rem 1rem 1rem 1rem;
+    color: var(--h8);
+    background-color: var(--c2);
+    border-radius: var(--br)
+}
