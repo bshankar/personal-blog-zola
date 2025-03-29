@@ -79,6 +79,6 @@ The first 2 boxes (-4, -3) are not moved. Both -2 and -3 will be inside -4. -2 h
 [-3] -> [-1] -> [1] -> [3]
 ```
 
-Aha! The largest box still connects the odd and even numbered boxes. But, that connection were pushed away to infinity in our puzzle.
+Aha! The largest box still connects the odd and even numbered boxes. But, that connection was pushed away to infinity in our puzzle.
 
 This is a modified version of a puzzle created by [Michael Savage](https://puzzling.stackexchange.com/users/103791/michael-savage).
