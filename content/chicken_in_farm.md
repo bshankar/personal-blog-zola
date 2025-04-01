@@ -9,6 +9,7 @@ keywords = "Philosophy, Wellness"
 math = false
 math_auto_render = false
 toc = true
+pinned = true
 
 [taxonomies]
 tags = [

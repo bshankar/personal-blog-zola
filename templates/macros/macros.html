@@ -3,12 +3,14 @@
 {%- endmacro %}
 
 {%- macro page_listing(page, config) %}
-{%- set uglyurls = config.extra.uglyurls | default(value=false) -%}
-{%- if config.extra.search_library %}{%- if config.extra.search_library == "offline" %}{% set uglyurls = true %}{% endif %}{% endif %}
-        <div class="tpad">
-          <a href="{{ page.permalink | safe}}{%- if uglyurls %}index.html{%- endif %}">{{ page.title }}</a>
-        </div>
-{%- endmacro page_listing %}
+  {% if page.extra.pinned %}
+    {%- set uglyurls = config.extra.uglyurls | default(value=false) -%}
+      {%- if config.extra.search_library %}{%- if config.extra.search_library == "offline" %}{% set uglyurls = true %}{% endif %}{% endif %}
+              <div class="tpad">
+                <a href="{{ page.permalink | safe}}{%- if uglyurls %}index.html{%- endif %}">{{ page.title }}</a>
+              </div>
+    {% endif %}
+  {%- endmacro page_listing %}
 
 
 {%- macro series_link(inner, page, config) %}

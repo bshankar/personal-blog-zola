@@ -9,6 +9,7 @@ keywords = "Math, Paradox"
 math = false
 math_auto_render = true
 toc = true
+pinned = true
 
 [taxonomies]
 tags = [
