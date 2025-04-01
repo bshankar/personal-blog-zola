@@ -9,6 +9,7 @@ keywords = "Coding, Rust, Algorithms"
 math = true
 math_auto_render = true
 toc = true
+series = "Rust"
 
 [taxonomies]
 tags = [
