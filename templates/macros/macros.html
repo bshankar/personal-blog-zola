@@ -193,18 +193,26 @@
 
       {%- if not config.extra.hide_page_nextprev_titles | default(value=false) %}
       {%- if page.lower or page.higher %}
+
+      <br />
+      <hr />
+
       <nav>
-        <div>
+        <div class="navigation">
           {%- if page.lower %}
-          <a href="{{ page.lower.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}">&#8249; {{ page.lower.title | truncate(length=100) }}</a>
+          <div class="b s110">← Prev</div>
+          <a href="{{ page.lower.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}"><span>{{ page.lower.title | truncate(length=100) }}</span></a>
           {%- endif %}
         </div>
-        <div>
+        <div class="navigation">
           {%- if page.higher %}
-          <a href="{{ page.higher.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}"> {{ page.higher.title | truncate(length=100) }} &#8250;</a>
+          <div class="b s110">Next →</div>
+          <a href="{{ page.higher.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}"><span>{{ page.higher.title | truncate(length=100) }}</span></a>
           {%- endif %}
         </div>
       </nav>
+      <br />
+      <hr />
       {%- endif %}
       {%- endif %}
 {%- endmacro footer %}

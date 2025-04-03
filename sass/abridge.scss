@@ -718,6 +718,7 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
     align-items: center;
     justify-content: center;//center pagination horizontally
     display: flex;
+    flex-wrap: wrap;
     li {
       display: inline-block;
       margin: 0 var(--s2) 0 0;//right margin
@@ -1588,4 +1589,8 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
     color: var(--h8);
     background-color: var(--c2);
     border-radius: var(--br)
+}
+
+.navigation {
+  min-width: 20em;
 }
