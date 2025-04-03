@@ -245,7 +245,7 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
   --bw: 0.0625rem; //border width
   --ow: 0.1875rem; //outline width
 
-  --fs: 1rem; //font-size
+  --fs: 1.04rem; //font-size
   --lh: 1.5; //line-height
   --lhh: 1.2; //line-height headers
   --fw: 400; //font-weight
@@ -255,7 +255,7 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
   @if $enable-responsive-typography {
     @if map-get($breakpoints, "sm") {
       @media (min-width: map-get($breakpoints, "sm")) {
-        --fs: 1rem;
+        --fs: 1.04rem;
       }
     }
     @if map-get($breakpoints, "md") {
@@ -460,19 +460,19 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
     line-height: var(--lhh);
   }
   big,h1 {
-    font-size: 2rem;
-  }
-  h2 {
     font-size: 1.75rem;
   }
-  h3 {
-    font-size: 1.5rem;
+  h2 {
+    font-size: 1.35rem;
   }
-  h4 {
+  h3 {
     font-size: 1.25rem;
   }
+  h4 {
+    font-size: 1.15rem;
+  }
   h5 {
-    font-size: 1.125rem;
+    font-size: 1.05rem;
   }
   header h1 {
     margin: 0;

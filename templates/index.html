@@ -54,8 +54,9 @@ This Template can also be used directly for the index eg: example.com/ or as the
     {%- else %}
     {%- set section_item = get_section(path=sec ~ "_index." ~ lang ~ ".md") %}
     {%- endif %}
+    <article>
     <div class="block">
-      <div class="blockdiv sticky">
+      <div class="blockdiv">
         <span class="b s150">{{ macros::translate(key="📎 Pinned posts", default="📎 Pinned posts", i18n=i18n) }}</span>
         {%- for page in section_item.pages %}
           {{- macros::page_listing(page=page, config=config) }}
@@ -98,6 +99,7 @@ This Template can also be used directly for the index eg: example.com/ or as the
     {{- macros::numpagination(paginator=paginator, config=config) }}
     {%- endif %}
     </div>
+    </article>
 
   {%- if config.extra.recent | default(value=true) %}
     {#- The following line is checking if the template is being used for the root or a section #}
