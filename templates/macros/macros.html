@@ -171,12 +171,19 @@
           {%- if page.taxonomies.tags %} {%- for tag in page.taxonomies.tags %} #<a href="{{ get_taxonomy_url(kind='tags', name=tag, lang=lang) | safe }}{%- if uglyurls %}index.html{%- endif %}">{{ tag }}</a> {% endfor -%}{%- endif %}</span>
 {%- endmacro meta_index %}
 
-
-
 {%- macro footer(page, config) %}
 {%- set uglyurls = config.extra.uglyurls | default(value=false) -%}
 {%- if config.extra.search_library %}{%- if config.extra.search_library == "offline" %}{% set uglyurls = true %}{% endif %}{% endif %}
       {#- prev/next content page nextprev title pagination #}
+
+      <div class="backlinks">
+        <p>Thank you for reading till the end. You're awesome! ❤️</p>
+        {% if page.extra.comments_link %}
+          <a class="b s120" href={{ page.extra.comments_link }}>✍️ Comment</a>
+        ·
+        {% endif %}
+        <a class="b s120">👥 Share</a>
+      </div>
 
       {% if page.backlinks %}
         <div class="backlinks">

@@ -9,6 +9,7 @@ keywords = "Writing, Reading, Blog"
 math = false
 math_auto_render = false
 toc = true
+comments_link = "https://fe.disroot.org/notice/AsXjvOfd8HC9mBjx2G"
 
 [taxonomies]
 tags = [

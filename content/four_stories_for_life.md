@@ -9,6 +9,7 @@ keywords = "Philosophy Wellness"
 math = true
 math_auto_render = true
 toc = true
+comments_link = "https://fe.disroot.org/notice/AseJXLaYUdKs2LA3ua"
 
 [taxonomies]
 tags = [

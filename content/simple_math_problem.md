@@ -9,6 +9,7 @@ keywords = "Math, Paradox"
 math = true
 math_auto_render = true
 toc = true
+comments_link = "https://fe.disroot.org/notice/As01gQv3BlmUYAe2gi"
 
 [taxonomies]
 tags = [

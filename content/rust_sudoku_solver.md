@@ -11,6 +11,7 @@ math_auto_render = true
 toc = true
 series = "Rust"
 pinned = true
+comments_link = "https://fe.disroot.org/notice/AsAq0QY0CISeccpxT6"
 
 [taxonomies]
 tags = [
