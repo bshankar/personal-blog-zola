@@ -1265,7 +1265,7 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
     width: 15rem;
     max-width: 15rem;
     margin-left: var(--s1);
-    display: none;//hide in mobile view
+    display: none; //hide in mobile view
   }
   .desc {
     display: none;//hide in mobile view
@@ -1274,11 +1274,11 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
     // mobile first is min-width for desktop instead of max-width for mobile
     @media (min-width: map-get($breakpoints, "md")) {
       .sblock, .desc {
-        display: unset;//show in desktop view
+        display: unset; //show in desktop view
         min-width: 30%;
       }
       .block {
-        display: none;//hide in desktop view, TODO: depending on what blocks get used for, this could be a problem in the future, should be fine for now.
+        display: none; //hide in desktop view, TODO: depending on what blocks get used for, this could be a problem in the future, should be fine for now.
       }
     }
   }

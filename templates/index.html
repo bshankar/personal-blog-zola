@@ -34,6 +34,36 @@ This Template can also be used directly for the index eg: example.com/ or as the
 
 {%- block content %}
     <div>
+
+  {%- if config.extra.recent | default(value=true) %}
+    {#- The following line is checking if the template is being used for the root or a section #}
+    {%- if current_path is matching("^(/[[:alpha:]][[:alpha:]])?(/page/[[:digit:]]+)?/$") %}
+      {%- set sec = "" %}
+    {%- else %}
+      {%- if lang == config.default_language %}
+        {%- set sec = current_path | trim_start_matches(pat="/") | split(pat="/page/") | slice(end=1) | join(sep="") | trim_end_matches(pat="/") %}
+        {%- set sec = sec ~ "/" %}
+      {%- else %}
+        {%- set sec = current_path | trim_start_matches(pat="/" ~ lang ~ "/") | split(pat="/page/") | slice(end=1) | join(sep="") | trim_end_matches(pat="/") %}
+        {%- set sec = sec ~ "/" %}
+      {%- endif %}
+    {%- endif %}
+
+    {%- if lang == config.default_language %}
+    {%- set section_item = get_section(path=sec ~ "_index.md") %}
+    {%- else %}
+    {%- set section_item = get_section(path=sec ~ "_index." ~ lang ~ ".md") %}
+    {%- endif %}
+    <div class="block">
+      <div class="blockdiv sticky">
+        <span class="b s150">{{ macros::translate(key="Pinned posts", default="Pinned posts", i18n=i18n) }}</span>
+        {%- for page in section_item.pages %}
+          {{- macros::page_listing(page=page, config=config) }}
+        {%- endfor %}
+      </div>
+    </div>
+  {%- endif %}
+
     {%- for page in paginator.pages %}
       <article>
         {{- macros::title_index(page=page, config=config) }}
@@ -68,6 +98,7 @@ This Template can also be used directly for the index eg: example.com/ or as the
     {{- macros::numpagination(paginator=paginator, config=config) }}
     {%- endif %}
     </div>
+
   {%- if config.extra.recent | default(value=true) %}
     {#- The following line is checking if the template is being used for the root or a section #}
     {%- if current_path is matching("^(/[[:alpha:]][[:alpha:]])?(/page/[[:digit:]]+)?/$") %}
