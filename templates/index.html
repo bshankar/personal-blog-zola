@@ -58,7 +58,7 @@ This Template can also be used directly for the index eg: example.com/ or as the
     <article>
     <div class="block">
       <div class="blockdiv">
-        <span class="b s150">{{ macros::translate(key="📎 Pinned posts", default="📎 Pinned posts", i18n=i18n) }}</span>
+        <h2>{{ macros::translate(key="📎 Pinned posts", default="📎 Pinned posts", i18n=i18n) }}</h2>
         {%- for page in section_item.pages %}
           {{- macros::page_listing(page=page, config=config) }}
         {%- endfor %}
@@ -124,7 +124,7 @@ This Template can also be used directly for the index eg: example.com/ or as the
     {%- endif %}
     <div class="sblock">
       <div class="blockdiv sticky">
-        <span class="b s150">{{ macros::translate(key="📎 Pinned posts", default="📎 Pinned posts", i18n=i18n) }}</span>
+        <h2>{{ macros::translate(key="📎 Pinned posts", default="📎 Pinned posts", i18n=i18n) }}</h2>
         {%- for page in section_item.pages %}
           {{- macros::page_listing(page=page, config=config) }}
         {%- endfor %}
