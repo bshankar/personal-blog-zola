@@ -219,7 +219,7 @@ async function abridge() {
     } catch (err) {
       console.log(err);
     }
-    fs.writeFileSync('static/manifest.min.json', out);
+    fs.writeFileSync('static/manifest.json', out);
   }
 
   abridge_bundle = bundle(bpath, js_prestyle, js_switcher, js_email_encode, js_copycode, search_library, index_format, uglyurls, false);

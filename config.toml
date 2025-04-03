@@ -5,7 +5,7 @@ base_url = "https://bshankar.pages.dev"
 # If you use the npm/node script then all you have to do is set search_library = "offline", and everything else is automatic.
 
 title = "Just Being"
-description = "A blog about Programming, living in Nature and a lot of random thoughts." #for SEO aim for 140-180 Characters
+description = "A blog about Programming, living in Nature and, random thoughts." #for SEO aim for 140-180 Characters
 theme = "abridge"
 
 default_language = "en"
@@ -110,7 +110,7 @@ title_separator = "|"  # Separator between title and title_addition, set as |, -
 title_addition = "Thoughts about Programming and Life" # a default value for title addition (for SEO aim for 50-70 characters including the title and separator 'Abridge | title_addition')
 author = "Bhavani Shankar" # Put Your Name here
 keywords = "Programming, Rust, Philosophy, Spirituality" # used for the primary site index
-banner = "banner.png" # Used as default image for OpenGraph/Twitter if page specific image is undefined.
+banner = "banner.svg" # Used as default image for OpenGraph/Twitter if page specific image is undefined.
 twitter_meta = "your-user-name" # for SEO: twitter:site and twitter:creator
 google = "Your Google Site verification code."
 bing = "Your Bing Site verification code."
@@ -183,7 +183,7 @@ js_switcher_default = "dark" # default nojs switcher mode: dark, light (make sur
 search_library = "elasticlunr"
 stylesheets = ["abridge.css"]
 
-webmanifest = "manifest.min.json" # Required for PWAs
+webmanifest = "manifest.json" # Required for PWAs
 
 
 ###############################################################################
@@ -216,7 +216,7 @@ pwa_TTL_EXEMPT = '"js", "css", "otf", "eot", "ttf", "woff", "woff2", "mp4", "web
 pwa_cache_all = true
 
 ### List of Files for the PWA to initially Cache, used if pwa_cache_all = false
-pwa_BASE_CACHE_FILES = "'/js/theme.min.js','/js/theme_light.min.js','/abridge.css','/js/abridge.min.js','/','/404.html','/offline/','/manifest.min.json'"
+pwa_BASE_CACHE_FILES = "'/js/theme.min.js','/js/theme_light.min.js','/abridge.css','/js/abridge.min.js','/','/404.html','/offline/','/manifest.json'"
 
 pwa_IGNORE_FILES = ["_headers","sw.min.js","sw.js"]
 #pwa_IGNORE_FILES = ["_headers","sw.min.js","sw.js","android-chrome-192x192.png","android-chrome-512x512.png","apple-touch-icon.png","favicon-16x16.png","favicon-32x32.png","favicon.ico","m48.png","m72.png","m96.png","m128.png","m192.png","m384.png","m512.png","m1024.png","mstile-150x150.png"]
