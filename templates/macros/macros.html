@@ -176,13 +176,27 @@
 {%- if config.extra.search_library %}{%- if config.extra.search_library == "offline" %}{% set uglyurls = true %}{% endif %}{% endif %}
       {#- prev/next content page nextprev title pagination #}
 
+      <script>
+      function openShareMenu(text) {
+        if (navigator.share) {
+          navigator.share({
+            title: document.title,
+            text,
+            url: window.location.href
+          })
+          .then(() => console.log('Successful share'))
+          .catch(error => console.log('Error sharing:', error));
+        }
+      }
+      </script>
+
       <div class="backlinks">
         <p>Thank you for reading till the end. You're awesome! ❤️</p>
         {% if page.extra.comments_link %}
           <a class="b s120" href={{ page.extra.comments_link }}>✍️ Comment</a>
         ·
         {% endif %}
-        <a class="b s120">👥 Share</a>
+        <a class="b s120" onclick="openShareMenu('{{ page.description }}')">👥 Share</a>
       </div>
 
       {% if page.backlinks %}
