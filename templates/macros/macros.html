@@ -175,28 +175,13 @@
 {%- set uglyurls = config.extra.uglyurls | default(value=false) -%}
 {%- if config.extra.search_library %}{%- if config.extra.search_library == "offline" %}{% set uglyurls = true %}{% endif %}{% endif %}
       {#- prev/next content page nextprev title pagination #}
-
-      <script>
-      function openShareMenu(text) {
-        if (navigator.share) {
-          navigator.share({
-            title: document.title,
-            text,
-            url: window.location.href
-          })
-          .then(() => console.log('Successful share'))
-          .catch(error => console.log('Error sharing:', error));
-        }
-      }
-      </script>
-
       <div class="backlinks">
         <p>Thank you for reading till the end. You're awesome! ❤️</p>
         {% if page.extra.comments_link %}
-          <a class="b s120" href={{ page.extra.comments_link }}>✍️ Comment</a>
+          <a class="b s110" href={{ page.extra.comments_link }}>✍️ Comment</a>
         ·
         {% endif %}
-        <a class="b s120" onclick="openShareMenu('{{ page.description }}')">👥 Share</a>
+        <a class="b s110" onclick="openShareMenu()">👥 Share</a>
       </div>
 
       {% if page.backlinks %}
@@ -221,14 +206,14 @@
       <nav>
         <div class="navigation">
           {%- if page.lower %}
-          <div class="b s110">← Prev</div>
-          <a href="{{ page.lower.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}"><span>{{ page.lower.title | truncate(length=100) }}</span></a>
+          <div class="b s110"><a href="{{ page.lower.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}">← Prev</a></div>
+          <span>{{ page.lower.title | truncate(length=100) }}</span>
           {%- endif %}
         </div>
         <div class="navigation">
           {%- if page.higher %}
-          <div class="b s110">Next →</div>
-          <a href="{{ page.higher.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}"><span>{{ page.higher.title | truncate(length=100) }}</span></a>
+          <div class="b s110"><a href="{{ page.higher.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}">Next →</a></div>
+          <span>{{ page.higher.title | truncate(length=100) }}</span>
           {%- endif %}
         </div>
       </nav>
