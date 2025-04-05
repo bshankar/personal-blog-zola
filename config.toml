@@ -117,7 +117,7 @@ bing = "Your Bing Site verification code."
 seo = true  # enable or disable seo-related meta tags: opengraph, facebook, twitter
 #dev = false # development mode, if true then robots.txt should prevent search indexing.
 
-head_extra = '<script async src="/webmention.min.js" data-id="webmention-container"></script> <link rel="webmention" href="https://webmention.io/bshankar.pages.dev/webmention" />'
+head_extra = '<script async src="/webmention.min.js"></script> <link rel="webmention" href="https://webmention.io/bshankar.pages.dev/webmention" />'
 
 
 ###############################################################################
