@@ -61,6 +61,9 @@ menu = [
 ]
 menu_footer = [
     {url = "about", name = "About", slash = true, blank = false, size="s90"},
+    {url = "https://xn--sr8hvo.ws/previous", name = "[[Prev", slash = false, blank = true, size="s90"},
+    {url = "https://xn--sr8hvo.ws", name = "Indie Webring 🕸💍", slash = false, blank = true, size="s90"},
+    {url = "https://xn--sr8hvo.ws/next", name = "Next]]", slash = false, blank = true, size="s90"},
     {url = "privacy", name = "Privacy", slash = true, blank = false, size="s90"},
     {url = "sitemap.xml", name = "Sitemap", slash = false, blank = true, size="s90"},
 ]
