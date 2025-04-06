@@ -128,14 +128,6 @@ This Template can also be used directly for the index eg: example.com/ or as the
         {%- for page in section_item.pages %}
           {{- macros::page_listing(page=page, config=config) }}
         {%- endfor %}
-        <br />
-        <div class="s120">{{ macros::translate(key="🔎 Discover websites", default="🔎 Discover websites", i18n=i18n) }}</div>
-        
-        <a class="s110 inp on" href="https://xn--sr8hvo.ws/previous">←</a>
-        <span class="rpad"></span>
-        <a class="s110" href="https://xn--sr8hvo.ws">About 🕸💍</a>
-        <span class="rpad"></span>
-        <a class="s110 inp on" href="https://xn--sr8hvo.ws/next">→</a>
       </div>
     </div>
   {%- endif %}

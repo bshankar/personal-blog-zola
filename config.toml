@@ -97,7 +97,7 @@ foothr = false # show or hide horizontal rule above footer
 ### $CURRENT_YEAR and $SITE_TITLE can be used anywhere within the copyright, you can change their position or you can also delete them and type whatever you want instead.
 #copyright = false # set to false to disable the copyright.
 #copyright_override = '© 2019-$CURRENT_YEAR $SITE_TITLE'
-copyright_override = '© $CURRENT_YEAR $SITE_TITLE • <a rel="noopener" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY SA 4.0</a>.'
+copyright_override = '© $CURRENT_YEAR $SITE_TITLE • Licensed under <a rel="noopener" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY SA 4.0</a>.'
 
 
 ###############################################################################
@@ -117,7 +117,7 @@ bing = "Your Bing Site verification code."
 seo = true  # enable or disable seo-related meta tags: opengraph, facebook, twitter
 #dev = false # development mode, if true then robots.txt should prevent search indexing.
 
-head_extra = '<script async src="/webmention.min.js"></script> <link rel="webmention" href="https://webmention.io/bshankar.pages.dev/webmention" /> <link rel="feed" href="/archive/" />'
+head_extra = ''
 
 
 ###############################################################################
