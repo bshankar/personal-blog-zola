@@ -9,6 +9,7 @@ keywords = "Math Puzzle Rust"
 math = true
 math_auto_render = true
 toc = true
+comments_link = "https://fe.disroot.org/notice/Assl1XSGFkGmD14qae"
 
 [taxonomies]
 tags = [
