@@ -1,20 +1,19 @@
 +++
 date = 2025-04-07T21:00:00Z
 description = "Solving this seemingly simple coding challenge took me on a rabbit trial"
-draft = true
+draft = false
 title = "A puzzle led me to a curious world of numbers"
 
 [extra]
-keywords = "Coding Puzzle Math Rust"
+keywords = "Math Puzzle Rust"
 math = true
 math_auto_render = true
 toc = true
 
 [taxonomies]
 tags = [
-    "Coding",
-    "Puzzle",
     "Math",
+    "Puzzle",
     "Rust",
 ]
 +++
