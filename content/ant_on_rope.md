@@ -5,28 +5,29 @@ draft = true
 title = "A puzzle led me to a curious world of numbers"
 
 [extra]
-keywords = "Coding Number theory Math Rust"
+keywords = "Coding Puzzle Math Rust"
 math = true
 math_auto_render = true
 toc = true
 
 [taxonomies]
 tags = [
+    "Coding",
     "Puzzle",
     "Math",
     "Rust",
 ]
 +++
 
-I came across a puzzle that seemed way too easy.
+A seemingly simple puzzle took me down a rabbit hole.
 
 > Find a number that grows exactly $\frac{3}{2}$ times when the first digit becomes the last digit.
 
-Let's first make sure we understand. Here's an example for turning first digit into the last digit: `1234 -> 2341`. We can write a python function to do this.
+For example, turning first digit into the last digit looks like this: **1**234 → 234**1**. For brevity, let's call it `rotating` the number.
 
-## Brute force
+## Solving with Brute force
 
-As a programmer, the first idea that comes to mind is to just brute force it. The computer can check millions of numbers in a second. So if the number is small enough, we should find it very quickly.
+The first idea that comes to mind. After all, the computer can check millions of numbers a second; if the solution is small enough, it will work. I began by writing a function to rotate a number.
 
 ```rust
 use num_bigint::BigInt;
@@ -39,25 +40,31 @@ fn rotate_number(n: BigInt) -> BigInt {
     rest * 10u32 + first_digit
 }
 ```
+Who knows how big a solution might be? So I chose the `bignum` library for arbitrary precision integers. It is a bit awkward to get the first digit and the rest of the number. We can also count the number of digits using logarithms.
 
-And then, keep trying until we find a number that satisfies this condition.
+And then, let's check all numbers until 100 million.
 
-```python
+```rust
 fn main() {
     for n in 1..100_000_000 {
-        if rotate_number(n) * 2 = 3 * n {
+        if rotate_number(n) * 2 == 3 * n {
             print(n)
         }
     }
 }
 ```
 
-After running for 85 seconds, it failed to find a number less than 100 million. I tried checking larger and larger numbers but maybe the number is just too large or doesn't exist?
+The code failed to find an answer. After trying even larger limits, I gave up; it's time to try a different approach.
 
 ## Some observations
 
-- The number has to be divisible by 6
-- The number has a prefix with 2 or more unique digits in ascending order. E.g. `35` or `117`.
+After thinking about this number, I deduced that the answer has these properties:
+
+- The number has to be divisible by 6. We are dividing n by 2 - so it has to be even. Similarly, the rotated number is divisible by 3 because the divisibility test for 3 is sum of digits. So the original number is a multiple of 3 too.
+
+- The number has a prefix with 2 or more unique digits in ascending order. E.g. `35` or `117`. This ensures that the rotated number is larger.
+
+Maybe we can use these properties to speed up our brute force algorithm? But first, it might be prudent to look at numbers that almost work.
 
 ## Finding approximate answers
 
@@ -70,17 +77,17 @@ R(n) &= \frac{3}{2}n \\
 \end{aligned}
 {% end %}
 
-Where $R(n)$ is the rotated number and $\epsilon$ is a small number.
-Perhaps we can take look at numbers which are very close. It might give us an idea. We define the error function that we want to minimize:
+To find a number that almost satisfies this condition, we should minimize the result instead of setting it to zero.
 
 $$|2R(n) - 3n| < \epsilon$$
 
+Where $R(n)$ is the rotated number and $\epsilon$ is a small number.
 
 ```rust
 fn measured_error(n: BigInt) -> BigInt {
     let mut error = 2u32 * rotate_number(n.clone()) - 3u32 * n;
 
-    // return absolute value
+    // calculate absolute value
     if error < BigInt::from(0) {
         error = -error;
     }
@@ -92,10 +99,6 @@ fn find_approximates(limit: u32, eps: u8) -> Vec<BigInt> {
 
     for n in 10..limit {
         let mut abs_error = measured_error(BigInt::from(n));
-        if abs_error < BigInt::from(0) {
-            abs_error = -abs_error;
-        }
-
         if abs_error < BigInt::from(eps) {
             result.push(BigInt::from(n));
         }
@@ -104,6 +107,7 @@ fn find_approximates(limit: u32, eps: u8) -> Vec<BigInt> {
     result
 }
 ```
+Setting $\epsilon = 50$, we find quite a few approximate answers below 100 million.
 
 ```Result
 35
@@ -126,13 +130,13 @@ fn find_approximates(limit: u32, eps: u8) -> Vec<BigInt> {
 58823529
 ```
 
-We find a value that is very close. Maybe we can add some digits and make it exact? $$117647 \times \frac{3}{2} = 176470.5 \neq 176471$$
+They are very close. Maybe we can tweak them by adding digits to obtain an exact solution? $$117647 \times \frac{3}{2} = 176470.5 \neq 176471$$
 
 ## A greedy search
 
-These numbers share a prefix and seem to converging to a couple of solutions. So we can grow the solution from a digit. We will either reach a solution or an infinite sequence. Let's write a function `next_guesses` which add digits and grow the current guess by a digit while keeping the error below `eps`.
+These numbers share a prefix and seem to converging to a solution. This gave me an idea. We can grow a solution by adding digits one at a time while keeping the error bounded. We might reach an exact solution in a finite steps or stumble upon an infinite sequence; So, we should limit the size of a guess.
 
-For example: `next_guesses(11)` might give `[116, 117, 118]`. We take each of these three numbers and explore their next guesses like a tree.
+ Let's write a function `next_guesses` that grows the current guess by a digit while keeping the error less than $\epsilon$. For example: `next_guesses(11)` might output `[116, 117, 118]`. Then we explore the next guesses of these 3 like a tree.
 
 {{ img(src="/images/cyclic_number_search.svg", class="invertible-image") }}
 
@@ -165,15 +169,15 @@ fn main() {
 }
 ```
 
-Running this code, we are greeted with some solutions. We even found a number which can be rotated to obtain another answer!
+Running this code, we are greeted with some solutions.
 
 ```bash
 0
 1176470588235294
-2352941176470588  # Can be rotated twice!
+2352941176470588
 3529411764705882
 4705882352941176
 5882352941176470
 ```
 
-I looked up these numbers and found that they are [cyclic numbers](https://en.wikipedia.org/wiki/Cyclic_number).
+We even found the number `2352941176470588`. When rotated, it produces another answer! I don't remember where I found this puzzle but I really enjoyed it. I looked up these numbers online and found [cyclic](https://en.wikipedia.org/wiki/Cyclic_number) and [transposable](https://en.wikipedia.org/wiki/Transposable_integer) numbers.
