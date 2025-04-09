@@ -4,3 +4,10 @@ https://steveklabnik.com/feed.xml
 https://corrode.dev/rss.xml
 https://staysaasy.com/feed.xml
 https://www.lionsroar.com/feed/
+https://huonw.github.io/blog/atom.xml
+https://sunshowers.io/atom.xml
+https://bitfieldconsulting.com/posts?format=rss
+https://drewdevault.com/blog/index.xml
+https://plumvillage.org/feed
+https://deconstructingyourself.com/feed
+https://shilin.ca/feed

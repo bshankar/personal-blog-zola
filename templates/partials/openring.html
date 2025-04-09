@@ -7,6 +7,7 @@
       <big class="title s120" dir="auto">
         <a href="{{ article.link }}" target="_blank" rel="noopener">{{ article.title }}</a>
       </big>
+      <p>{{article.summary | striptags | truncate(length=100) }}</p>
       <small class="source">
         via <a class="rpad" href="{{ article.source_link }}">{{ article.source_title }}</a>
         {%- set page_date = article.timestamp | date(format="%B %d, %Y", locale='en-US') -%}
