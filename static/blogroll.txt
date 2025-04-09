@@ -1,0 +1,6 @@
+https://fasterthanli.me/index.xml
+https://matklad.github.io/feed.xml
+https://steveklabnik.com/feed.xml
+https://corrode.dev/rss.xml
+https://staysaasy.com/feed.xml
+https://www.lionsroar.com/feed/
