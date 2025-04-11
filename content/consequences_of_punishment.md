@@ -2,7 +2,7 @@
 date = 2025-04-06T21:00:00Z
 description = "The story of abuse, trauma and how suffering spreads."
 draft = false
-title = "A child's soul gets crushed if you do this"
+title = "Unexpected life lessons near the Tibet border"
 
 [extra]
 keywords = "Psychology, Well Being, Kindness, Parenting"
