@@ -10,6 +10,7 @@ math = false
 math_auto_render = true
 toc = true
 pinned = false
+comments_link = "https://fe.disroot.org/notice/At0ewCVNHCTqh9WZW4"
 
 [taxonomies]
 tags = [
