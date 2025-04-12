@@ -9,7 +9,7 @@ keywords = "Physics, Science Fiction, Paradox"
 math = false
 math_auto_render = true
 toc = true
-pinned = true
+pinned = false
 
 [taxonomies]
 tags = [
