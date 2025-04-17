@@ -5,28 +5,36 @@ draft = true
 title = "Why does meditation work?"
 
 [extra]
-keywords = "Science Neurobiology wellness"
+keywords = "Neurobiology wellness"
 math = false
 math_auto_render = false
 toc = true
 
 [taxonomies]
 tags = [
-    "science",
     "neurobiology",
     "wellness",
 ]
 +++
 
-The neuron must survive. This is the basis upon which we can build a system of pleasure and pain. A pleasant sensation would increase your survivability and a pain does the opposite. Pain includes fears, all negative emotions and sensations like hunger. 
+The premise that rules our lives is that **survival is the highest good**. I don't imply staying alive despite pain and illness. But the neurological origins of pain, emotions, sense experiences, and suffering are founded upon survival itself.
 
-We are deeply conditioned to seek and avoid them respectivily. The dopaminergic system is built for that. It inevitably leads to highs and lows. An agitated mind. 
+## Constructions of the mind
 
-Somebody thought how about we maximise happiness and escape the world of pain by training our brain not to do that?
-We are talking living in a steady supply of peace and staying in a higger middleground. 
+The world we see is not real and modern science confirms this; we touch an object and feel its solidity when it's mostly empty space. The language we learnt as a child determines how well we can distinguish colors. How we perceive distances and steepness is determined by our fitness level and tiredness. This is just the tip of an iceberg.
 
-explain dopamine here.
+So reality is the way it is. When a sensory input enters, the mind makes up colors, emotions, sensations etc and attaches a meaning &mdash; is it a pain or a pleasure based on whether they improve survivability. The mind ignores what we don't need to survive &mdash; like certain sounds, wavelengths of light, and maybe even parallel worlds. For example, a bee can see ultraviolet to locate flowers better but we cannot.
 
-## Meditative states in evolution
+If we deconstruct our experience carefully, it will be reduced to a magic trick &mdash; an illusion of the mind. It turns out we can train ourselves see more objectively.
+
+## The dopamine trap
+
+A nutrient-dense food like pizza or ice cream that improves your odds of surviving the next famine is incredibly delicious while insults, loneliness, and stepping on a nail hurt like hell because they might lead to abandonment and death. This is a deep and ancient neural conditioning. It keeps us trapped in a vicious cycle of chasing pleasures and avoiding pain.
+
+<!-- explain dopamine here. -->
+
+## Extinguish yourself for peace
+
+## How is this even possible?
 
 Music, good food etc. Hunting an animal.
