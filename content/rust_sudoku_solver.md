@@ -3,6 +3,7 @@ date = 2025-03-18T00:00:00Z
 description = "How to implement a simple brute force Sudoku solver."
 draft = false
 title = "Sudoku solver in 100 lines of Rust"
+updated = 2025-04-17T16:00:00Z
 
 [extra]
 keywords = "Coding, Rust, Algorithms"
@@ -130,9 +131,9 @@ With a similar approach, we can deduce the patterns for nth column and the nth b
 // Returns true if a sudoku is valid.
 fn is_valid_sudoku(sudoku: [u8; 81]) -> bool {
     for i in 0..9 {
-        if !(is_valid_unit(get_row(sudoku, i))
-            && is_valid_unit(get_column(sudoku, i))
-            && is_valid_unit(get_box(sudoku, i)))
+        if !(is_valid_region(get_row(sudoku, i))
+            && is_valid_region(get_column(sudoku, i))
+            && is_valid_region(get_box(sudoku, i)))
         {
             return false;
         }
