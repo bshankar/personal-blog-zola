@@ -24,7 +24,7 @@ tags = [
 
 > "Do not open the book until you know who I am."
 
-Decades pass by and you forget the book in a corner of a closet. Looking in the mirror, one day, you realize that you are starting to appear exactly like that old visitor &mdash; maybe you are him? You open the book and find schematics of a time machine. Over the next few years, you digest its contents and construct a time machine. Then, you return the book to the past.
+Decades pass by and you forget the book in the corner of a closet. Looking in the mirror, one day, you realize that you are starting to appear exactly like that old visitor &mdash; maybe you are him? You open the book and find schematics of a time machine. Over the next few years, you digest its contents and construct a time machine. Then, you return the book to the past.
 
 The origins of this book is a perplexing mystery &mdash; without a beginning or an end &mdash; it just exists in this time loop. But if time travel is real, these self-existing items must exist.
 
