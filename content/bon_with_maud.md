@@ -2,7 +2,7 @@
 date = 2025-04-24T00:00:00Z
 description = "This tiny macro for HTML templating"
 draft = true
-title = "Returning joy to the web with Maast (मस्त) stack"
+title = "Returning joy to the web with Mast (मस्त) stack"
 
 [extra]
 keywords = "Rust, Web Development"
@@ -17,7 +17,7 @@ tags = [
 ]
 +++
 
-मस्त (maast, hindi) roughly translates to easy going and filled with joy. Introducing the Maast stack: Maud, Axum, Alpine, Sqlx, and Tailwind for making making fast, reliable, and testable websites with little effort.
+मस्त (mast, hindi) roughly translates to easy going and filled with joy. Introducing the Mast stack: Maud, Axum, Alpine, Sqlx, and Tailwind for making making fast, reliable, and testable websites with little effort.
 
 ## Maud for HTML templates
 
@@ -60,7 +60,7 @@ It brings the full power, type-safety and friendly errors of Rust to HTML. My fi
 
 When you break Maud templates, into functions that return `Markup`, there might be a lot of function arguments&mdash;some optional with default values.
 
-With [Bon](https://github.com/elastio/bon), you can generate builders and make Maud templates ergonomic.
+With [Bon](https://github.com/elastio/bon), you can generate builders and make Maud templates ergonomic. Here's a component I use for input fields with batteries included &mdash; optional values will have a default of `None` and you can also set a default value with `#[builder(default = _)]`. In this example, we set the minimum and maximum length of the input field to 8 and 32 respectively.
 
 ```rust
 use bon::Builder;
@@ -78,15 +78,16 @@ fn input_field(
     bottom_label: Option<&'a str>,
     input_type: Option<&'a str>,
     value: Option<&'a str>,
-    error: Option<&'a str>,
+    #[builder(default = "Please enter valid input")]
+    validation_error: &'a str,
 
 ) -> Markup {
     html! {
-        fieldset.fieldset {
-            label.fieldset-label {
+        fieldset {
+            label {
                 span.label-text { (props.top_label) }
             }
-            input.input.input-bordered.w-full
+            input
                 name=(props.name)
                 placeholder=(props.placeholder)
                 type=[props.input_type]
@@ -97,12 +98,12 @@ fn input_field(
                 required;
 
             @if let Some(bottom_label) = props.bottom_label {
-                p.fieldset-label { (bottom_label) }
+                p { (bottom_label) }
             }
 
             @if let Some(error) = props.error {
-                .label-text {
-                    .text-error { (error) }
+                div {
+                    div { (error) }
                 }
             }
         }
@@ -110,13 +111,60 @@ fn input_field(
 }
 ```
 
+Now we can build custom input fields with it. `maybe_value` can pass an `Option<&str>`: `email` into the builder. Only a `Some` value will create the HTML attribute in the above component.
+
+```rust
+input_field::markup()
+    .name("email")
+    .placeholder("john.doe@gmail.com")
+    .top_label("Email")
+    .maybe_value(email)
+    .pattern(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+    .validation_error("Please enter valid email address")
+    .call()
+```
+
 ## Sprinkle interactivity with Alpinejs
+
+I like to use HTML and CSS for most functionality &mdash; like form validation, popups with `<dialog>` etc and avoid js as much as possible. There are some areas that mandate it like:
+
+- Persisting a theme in local storage
+- Show or hide password with eye icon
+
+For these, I use alpinejs to declaratively tweak the HTML to give it interactivity. Here's how to implement a theme switcher with daisyUI, alpine, and phosphor icons:
+
+```rust
+label.swap.swap-rotate x-data = "{ theme: $persist('dark') }" {
+    input.theme-controller type="checkbox" value="dark" x-model="theme";
+    i.ph.ph-sun.text-xl.swap-off {}
+    i.ph.ph-moon.text-xl.swap-on {}
+}
+```
+
+## Backend conventions
+
+We can make only GET and POST requests with HTML. We can just use them to get everything done.
+
+- GET /items to fetch a list of items
+- POST /items to create a new item
+- POST /items/{id} to update existing item
+- GET /items/{id}/delete to delete an item
+
+The POST requests are done with `<form>` and `<a>` for doing get requests. Note that all these requests return an HTML page. No need of JSON.
+
+## Snapshot testing
+
+Testing should be:
+
+- Robust: Cover most parts of the code and edge cases.
+- Cheap: It should be easy to create and maintain tests.
+- Efficient: Test should be lightweight and run under a second.
+
+With these principles in mind, I have embraced snapshot testing. Since all logic for our code is within HTML, we just need to manually test each page and snapshot it.
 
 ## Tailwind CSS
 
 TailwindCSS is small&mdash;weighing just 40 KB, compressed. So I am not bothered to add the js toolchain and build step&mdash;saving about **300ms** during hot-reload. You can set up tailwindcss language server for editors.
-
-## Snapshot testing
 
 ## Hot reloading
 
