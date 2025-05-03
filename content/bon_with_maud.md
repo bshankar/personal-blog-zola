@@ -152,6 +152,57 @@ We can make only GET and POST requests with HTML. We can just use them to get ev
 
 The POST requests are done with `<form>` and `<a>` for doing get requests. Note that all these requests return an HTML page. No need of JSON.
 
+## Form validation tips
+
+Client side validation with `pattern` prevents mindless requests; but we still need server side validation. We use query parameters and server side form validation with `validator` crate. I wrote a middleware for it.
+
+```rust
+pub(crate) struct ValidatedForm<T>(pub(crate) T);
+
+impl<S, T> FromRequest<S> for ValidatedForm<T>
+where
+    T: DeserializeOwned + Validate,
+    S: Send + Sync,
+    Form<T>: FromRequest<S, Rejection = FormRejection>,
+{
+    type Rejection = Redirect;
+
+    async fn from_request(req: Request, state: &S) -> Result<Self, Self::Rejection> {
+        let uri = req.uri().to_string();
+
+        // Redirect to login page on failed form extraction
+        // This error will not occur with the web client
+        let Form(value) = Form::<T>::from_request(req, state)
+            .await
+            .map_err(|_| Redirect::to(&uri))?;
+
+        // Redirect to login page with query params for validation errors
+        value.validate().map_err(|e| {
+            let mut query_string = "?".to_string();
+            for (k, v) in e.field_errors() {
+                query_string = format!(
+                    "{}{}={}&",
+                    query_string,
+                    k,
+                    v.first().expect("first validation error to exist")
+                );
+            }
+
+            let uri = format!("{uri}{query_string}");
+            Redirect::to(&uri)
+        })?;
+
+        Ok(ValidatedForm(value))
+    }
+}
+```
+
+Then we can use extractors to get the query parameters and render the template.
+
+```rust
+
+```
+
 ## Snapshot testing
 
 Testing should be:
@@ -160,11 +211,43 @@ Testing should be:
 - Cheap: It should be easy to create and maintain tests.
 - Efficient: Test should be lightweight and run under a second.
 
-With these principles in mind, I have embraced snapshot testing. Since all logic for our code is within HTML, we just need to manually test each page and snapshot it.
+With these principles in mind, I have embraced snapshot testing. Since all logic for our code is within HTML, we just need to manually test each page and snapshot it. I use `axum-test` and `insta`.
+
+```rust
+#[cfg(test)]
+mod tests {
+    use axum_test::TestServer;
+
+    use super::*;
+
+    #[tokio::test]
+    async fn renders() {
+        let server = TestServer::new(router()).unwrap();
+        let response = server.get("/").await;
+        response.assert_status_ok();
+        insta::assert_toml_snapshot!(response.text());
+    }
+}
+```
 
 ## Tailwind CSS
 
 TailwindCSS is small&mdash;weighing just 40 KB, compressed. So I am not bothered to add the js toolchain and build step&mdash;saving about **300ms** during hot-reload. You can set up tailwindcss language server for editors.
+
+```rust
+...
+head {
+    // daisyui
+    link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css";
+    script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" {}
+
+    // phosphor icons
+    link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
+        type="text/css";
+    ...
+}
+```
 
 ## Hot reloading
 
