@@ -1,11 +1,11 @@
 +++
 date = 2025-05-07T00:00:00Z
-description = "It isn't secure and hurts system performance. What do I use instead?"
+description = "It's not secure and hurts system performance. Use this instead."
 draft = true
-title = "Why I stopped using full disk encryption"
+title = "Reconsider full disk encryption for your linux"
 
 [extra]
-keywords = "Linux, Security"
+keywords = "Linux, Security, Performance"
 math = false
 math_auto_render = false
 toc = true
@@ -13,53 +13,54 @@ toc = true
 [taxonomies]
 tags = [
     "Security",
-    "Linux"
+    "Linux",
+    "Performance"
 ]
 +++
 
-After diving deep into the rabbit hole of encrypting my entire disk, I decided full disk encryption (FDE) is not worth it. Because:
+After diving into the rabbit hole of encrypting my entire disk, I decided it is not worth it. These are my reasons:
 
-- **High app launch delay:** Cloudflare benchmarked `dm-crypt` encrypted disks to be 2-7 times slower. This means your apps start at snail's pace; imagine a web browser opening in 5s instead of 0.7s.
+- **High app launch delay:** [Cloudflare benchmarked](https://blog.cloudflare.com/speeding-up-linux-disk-encryption/) `dm-crypt` encrypted disks to be *2-7 times slower*. It means apps start at snail's pace; imagine a web browser opening in 5s instead of 0.7s.
 
-- **Impact on battery life and RAM:** Encrypting and decrypting bytes, juggling them across disk and RAM is CPU intensive. If you are on a laptop, it wastes precious resources and battery.
+- **Impact on battery life and RAM:** Encrypting, decrypting bytes, and juggling them across the boundaries of disk and RAM is expensive. If you are on a laptop, it eats up battery life.
 
-- **Shortens SSD lifespan:** For security reasons, FDE doesn't enable trim by default and fills the entire disk with random data &mdash; wearing away your SSD.
+- **Shortens SSD lifespan:** FDE, for security reasons, doesn't enable [TRIM](https://wiki.archlinux.org/title/Dm-crypt/Specialties#Discard/TRIM_support_for_solid_state_drives_(SSD)) by default. It fills the entire disk with random data causing increased wear and tear of your solid state drive.
 
-- **Extremely inefficient:** FDE feels like using a tank to kill a mosquito &mdash; you waste a lot of ammo and destroy the surroundings. It impartially secures everything &mdash; even those parts that don't require encryption like system files. If you break the system, it's harder to fix.
+- **Extremely inefficient:** It impartially encrypts everything &mdash; even those parts that don't require it like system files &mdash; making it harder to fix a broken system.
 
 
-## Popular variants of FDE
+## Popular methods of full disk encryption
 
-- **TPM, secure boot:** The user doesn't know that the disk is encrypted because the key is stored on TPM. This variant is for tamper prevention; if someone steals your laptop and boots, they get access to your data.
+- **TPM, secure boot:** Completely transparent to the user because the key is stored on TPM. This variant is good for tamper prevention. Thieves can boot your device and access your data.
 
-- **Passphase based:** `/boot` is not encrypted and prompts the user for the password each time the system boots. It leads to bad user experience. If somebody puts a virus in `/boot`, the next time the user enters the passphrase, it infects the whole system and breaks the encryption.
+- **Passphase based:** `/boot` is not encrypted and is responsible for prompting the password during boot. It leads to bad user experience. If somebody puts a virus in `/boot`, the next time the user enters the password, it infects the whole system.
 
-## Drawbacks
+## More drawbacks
 
-As we can see, FDE isn't very secure. But it's just the beginning:
+As we can see, FDE isn't very secure. Here are more drawbacks:
 
-- **Sleep/Suspend vulnerability:** A machine with a fully encrypted disk is secure only when it is turned off. At other times, data on the RAM can be extracted.
+- **Sleep/Suspend vulnerability:** A machine with a fully encrypted disk is secure only when it is off. Data on the RAM is not encrypted and [can be extracted](https://en.wikipedia.org/wiki/Cold_boot_attack).
 
-- **Doesn't stop strong adversaries:** It's useless against law enforcement and the mafia because they can just torture you for the password.
+- **Doesn't stop strong adversaries:** It's useless against law enforcement and the mafia because they can force you to unlock your device.
 
-- **Multi-user systems:** It doesn't protect sensitive files from other users on your machine. 
+- **Multi-user systems:** It doesn't protect your files from other users on your machine.
 
 ## A better alternative
 
-You can overcome all of these drawbacks with application level encryption.
+Application level encryption overcomes all these drawbacks.
 
 ### Selectively encrypt files and folders
 
-Encrypt just your private files &mdash; it's incredibly fast and secure. You may even use different passwords for each file. It works in a multi-user setting too. I tend to:
+Encrypt just your private files &mdash; it's incredibly fast and secure. You may even use a different password for each file/folder. Multi-user device? No worries. Other than encrypting photos, videos etc, I tend to:
 
-- **Encrypt browser profiles:** Nobody can view my web browsing history or use services.
+- **Encrypt browser profiles** to prevent others from accessing your web browsing history, passwords, payment methods, etc.
 
-- **Secure ssh, gpg keys:** Prevent theft of your private keys with a strong passphrase.
+- Set a strong **passphrase for ssh, gpg keys** to secure your private keys.
 
-- **Read-only filesystem:** Best for system files and root partition.
+- Use **read-only filesystems** for system files.
 
-- **Deniable encryption with truecrypt:** Create hidden virtual disks inside encrypted file systems. Nobody can even know that they exist. 
+- Leverage [deniable encryption](https://en.wikipedia.org/wiki/Deniable_encryption) with [Veracrypt](https://veracrypt.eu/en/): Create hidden virtual disks inside encrypted file systems. Nobody can even know that they exist. 
 
-- **File based encryption with Gocryptfs:** Simple and fast. You can sync encrypted folders across devices with Dropbox and automatically mount on login.
+- **File based encryption with [Gocryptfs](https://github.com/rfjakob/gocryptfs):** Simple and fast. You can sync encrypted folders across devices with Dropbox and automatically mount on login.
 
-- **Tails OS:** When you need as much privacy and anonymity as possible, boot into tails from a USB drive.
+- **Tails OS:** When you need as much privacy and anonymity as possible, [boot into tails](https://tails.net/) from a USB drive and then shut it down as soon as your work is done.
