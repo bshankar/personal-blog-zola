@@ -9,6 +9,7 @@ keywords = "Algorithms Rust"
 math = true
 math_auto_render = true
 toc = true
+comments_link = "https://fe.disroot.org/notice/AtDO78U7NPIhnh9xw0"
 
 [taxonomies]
 tags = [
