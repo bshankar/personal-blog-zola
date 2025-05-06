@@ -1,8 +1,8 @@
 +++
 date = 2025-05-07T00:00:00Z
-description = "A case against encrypting your hard drive"
+description = "It isn't secure and hurts system performance. What do I use instead?"
 draft = true
-title = "Don't bother with full disk encryption"
+title = "Why I stopped using full disk encryption"
 
 [extra]
 keywords = "Linux, Security"
@@ -17,64 +17,49 @@ tags = [
 ]
 +++
 
-## Slows down your system
+After diving deep into the rabbit hole of encrypting my entire disk, I decided full disk encryption (FDE) is not worth it. Because:
 
-Cloudflare benchmarked encrypted disks to be 2 to 7 times slower. This makes your apps start at snail's pace; imagine file browser opening in 2.1s instead of 0.3s.
+- **High app launch delay:** Cloudflare benchmarked `dm-crypt` encrypted disks to be 2-7 times slower. This means your apps start at snail's pace; imagine a web browser opening in 5s instead of 0.7s.
 
-## Battery life and RAM usage
+- **Impact on battery life and RAM:** Encrypting and decrypting bytes, juggling them across disk and RAM is CPU intensive. If you are on a laptop, it wastes precious resources and battery.
 
-Encrypting and decrypting filesystem blocks consumes CPU cycles, RAM, and lowers battery life on laptops.
+- **Shortens SSD lifespan:** For security reasons, FDE doesn't enable trim by default and fills the entire disk with random data &mdash; wearing away your SSD.
 
-## Shortens SSD lifespan
+- **Extremely inefficient:** FDE feels like using a tank to kill a mosquito &mdash; you waste a lot of ammo and destroy the surroundings. It impartially secures everything &mdash; even those parts that don't require encryption like system files. If you break the system, it's harder to fix.
 
-FDE by default doesn't enable trim for security reasons to give an outward appearance of a disk full of random data. This increases an SSD's wear and tear.
 
-## Extremely inefficient
+## Popular variants of FDE
 
-FDE wastes resources securing files that don't need encryption like system files, apps themselves.
+- **TPM, secure boot:** The user doesn't know that the disk is encrypted because the key is stored on TPM. This variant is for tamper prevention; if someone steals your laptop and boots, they get access to your data.
 
-## Drawbacks of FDE variants
+- **Passphase based:** `/boot` is not encrypted and prompts the user for the password each time the system boots. It leads to bad user experience. If somebody puts a virus in `/boot`, the next time the user enters the passphrase, it infects the whole system and breaks the encryption.
 
-TPM and secure boot based fde is passwordless and prevents tampering but useless against thieves who steal your system.
+## Drawbacks
 
-The other way to use fde is to keep /boot unencrypted and use a password on boot. This leads to bad user experience and vulnerability of /boot - you can put viruses there.
+As we can see, FDE isn't very secure. But it's just the beginning:
 
-## Sleeping system is vulnerable
+- **Sleep/Suspend vulnerability:** A machine with a fully encrypted disk is secure only when it is turned off. At other times, data on the RAM can be extracted.
 
-You have to turn off your system otherwise unencrypted data is present in the RAM and can be exploited.
+- **Doesn't stop strong adversaries:** It's useless against law enforcement and the mafia because they can just torture you for the password.
 
-## Useless against strong adversaries
+- **Multi-user systems:** It doesn't protect sensitive files from other users on your machine. 
 
-There are easy ways to get the fde password from you like torture; it's useless against law enforcement and the mafia.
-
-## Multi-user systems
-
-FDE doesn't protect your files from other users on your system. 
-
-## Alternatives
+## A better alternative
 
 You can overcome all of these drawbacks with application level encryption.
 
 ### Selectively encrypt files and folders
 
-You can encrypt just your private files - it's incredibly fast and secure. You can even use a different password for each. Works well in a multiuser setting too.
+Encrypt just your private files &mdash; it's incredibly fast and secure. You may even use different passwords for each file. It works in a multi-user setting too. I tend to:
 
-### Encrypt browser profiles
+- **Encrypt browser profiles:** Nobody can view my web browsing history or use services.
 
-Sensitive app data and settings should be encrypted otherwise a thief might tamper with your logged in websites and services.
+- **Secure ssh, gpg keys:** Prevent theft of your private keys with a strong passphrase.
 
-### Add a strong passphrase to ssh, gpg keys
+- **Read-only filesystem:** Best for system files and root partition.
 
-Passphrase protects your private keys from theft.
+- **Deniable encryption with truecrypt:** Create hidden virtual disks inside encrypted file systems. Nobody can even know that they exist. 
 
-### Use a read-only filesystem
+- **File based encryption with Gocryptfs:** Simple and fast. You can sync encrypted folders across devices with Dropbox and automatically mount on login.
 
-For files that are not private like system partition, it's better to use a read-only file system. 
-
-### Deniable encryption
-
-You can create hidden encrypted virtual disks inside encrypted file systems. Nobody can know they exist or what's inside. 
-
-### Example: Gocryptfs
-
-It's simple and fast. You can even sync encrypted files across devices using dropbox and set it up to mount the decrypted folders on user login.
+- **Tails OS:** When you need as much privacy and anonymity as possible, boot into tails from a USB drive.
