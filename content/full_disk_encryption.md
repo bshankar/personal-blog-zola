@@ -1,8 +1,8 @@
 +++
-date = 2025-05-07T00:00:00Z
+date = 2025-05-06T00:00:00Z
 description = "It's not secure and hurts system performance. Use this instead."
-draft = true
-title = "Reconsider full disk encryption for your linux"
+draft = false
+title = "Why I don't use full disk encryption"
 
 [extra]
 keywords = "Linux, Security, Performance"
@@ -37,8 +37,6 @@ After diving into the rabbit hole of encrypting my entire disk, I decided it is 
 
 ## More drawbacks
 
-As we can see, FDE isn't very secure. Here are more drawbacks:
-
 - **Sleep/Suspend vulnerability:** A machine with a fully encrypted disk is secure only when it is off. Data on the RAM is not encrypted and [can be extracted](https://en.wikipedia.org/wiki/Cold_boot_attack).
 
 - **Doesn't stop strong adversaries:** It's useless against law enforcement and the mafia because they can force you to unlock your device.
@@ -51,16 +49,18 @@ Application level encryption overcomes all these drawbacks.
 
 ### Selectively encrypt files and folders
 
-Encrypt just your private files &mdash; it's incredibly fast and secure. You may even use a different password for each file/folder. Multi-user device? No worries. Other than encrypting photos, videos etc, I tend to:
+Encrypt just your private files &mdash; it's incredibly fast and secure. You may even use a different password for each file/folder. Multi-user device? No worries. I would suggest to:
 
-- **Encrypt browser profiles** to prevent others from accessing your web browsing history, passwords, payment methods, etc.
+- **Encrypt files and folders** &mdash; including personal pictures, videos, and documents etc with [gocryptfs](https://github.com/rfjakob/gocryptfs). You can sync encrypted folders across devices with Dropbox and automatically mount on login.
 
-- Set a strong **passphrase for ssh, gpg keys** to secure your private keys.
+- **Encrypt browser profile** (folder) with gocryptfs. It prevents others from accessing your web browsing history, passwords, payment methods, and web subscriptions etc.
 
-- Use **read-only filesystems** for system files.
+- Set a **strong passphrase for [ssh and gpg keys](https://security.stackexchange.com/questions/199435/why-are-passphrases-protecting-gpg-ssh-private-keys-needed)** to secure your private keys.
 
-- Leverage [deniable encryption](https://en.wikipedia.org/wiki/Deniable_encryption) with [Veracrypt](https://veracrypt.eu/en/): Create hidden virtual disks inside encrypted file systems. Nobody can even know that they exist. 
+- Use **read-only filesystems** for system files. Conveniently [Nixos](https://nixos.org/) has a read-only filesystem and hashed folder names at `/nix` &mdash; where system files are stored &mdash; making it resilient to tampering.
 
-- **File based encryption with [Gocryptfs](https://github.com/rfjakob/gocryptfs):** Simple and fast. You can sync encrypted folders across devices with Dropbox and automatically mount on login.
+- Make use of [deniable encryption](https://en.wikipedia.org/wiki/Deniable_encryption) with [Veracrypt](https://veracrypt.eu/en/). Create hidden virtual disks inside encrypted file systems. Nobody can even know that they exist. 
 
-- **Tails OS:** When you need as much privacy and anonymity as possible, [boot into tails](https://tails.net/) from a USB drive and then shut it down as soon as your work is done.
+- **Encrypt files and folders with [gocryptfs](https://github.com/rfjakob/gocryptfs).** You can sync encrypted folders across devices with Dropbox and automatically mount on login.
+
+- Use **Tails OS:** When you need as much privacy and anonymity as possible, [boot into tails](https://tails.net/) from a USB drive and then shut it down as soon as your work is done.
