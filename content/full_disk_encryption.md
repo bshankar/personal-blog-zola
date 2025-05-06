@@ -9,6 +9,7 @@ keywords = "Linux, Security, Performance"
 math = false
 math_auto_render = false
 toc = true
+comments_link = "https://fe.disroot.org/notice/AtokVtoMAh1lbJ5Fs8"
 
 [taxonomies]
 tags = [
