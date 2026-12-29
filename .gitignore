@@ -4,7 +4,6 @@ themes
 build
 storage
 node_modules
-package-lock.json
 static/demo.html
 static/tinysearch_engine.js
 static/tinysearch_engine.d.ts
@@ -16,4 +15,3 @@ static/js/pagefind-*.css
 static/js/pagefind.*.pf_meta
 static/js/index
 static/js/fragment
-.direnv
