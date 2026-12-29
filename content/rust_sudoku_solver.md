@@ -24,7 +24,7 @@ tags = [
 
 [Sudoku](https://en.wikipedia.org/wiki/Sudoku) is an addictive number placement puzzle that is logic-based. To win, you should fill the missing cells such that all rows, columns and each of the nine 3x3 boxes contain all numbers from 1 to 9. A well-posed Sudoku has only one solution.
 
-{{ img(src="/images/sudoku.svg" alt="Example Sudoku puzzle" class="invertible-image") }}
+{{ <img src="/images/sudoku.svg" alt="Example Sudoku puzzle" class="invertible-image" /> }}
 
 After conquering basic algorithms, a Sudoku solver feels like a rite of passage to be a good coder. So, let's write a program that can solve any Sudoku puzzle in less than a second, starting from scratch.
 
@@ -42,7 +42,7 @@ To solve any problem, we should begin by designing an algorithm. Let's see -
 
 This backtracking algorithm will enumerate all solutions. If you are familiar with graphs, you will notice it is identical to [depth-first search](https://en.wikipedia.org/wiki/Depth-first_search).
 
-{{ img(src="/images/depth_first_search.svg" alt="Graph traversal with DFS" class="invertible-image mw-25") }}
+{{ <img src="/images/depth_first_search.svg" alt="Graph traversal with DFS" class="invertible-image mw-25" /> }}
 
 Each circle is an intermediate solution. You jump to the bottom circles by making a valid guess (arrow) and when you reached the bottom, you take a step back and explore other possibilities.
 
@@ -77,9 +77,8 @@ The function `is_valid_region` checks if the numbers 1-9 occur only once.
 
 Fetching the nth row of a Sudoku is straightforward. In our representation, the 1st row is `0, 1, 2, ..., 8`. The 2nd row is `9, 10, 11, ..., 17` and so on. So, the nth row is:
 
-{% katex(block=true) %}
-9n, 9n + 1, \dots, 9n + 8
-{% end %}
+
+$$9n, 9n + 1, \dots, 9n + 8$$
 
 With a similar approach, we can deduce the patterns for nth column and the nth box. To keep the code simple, I hard coded the 1st box and the offsets to get the other boxes.
 

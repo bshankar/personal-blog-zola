@@ -22,7 +22,7 @@ Here's a [memorable problem](https://projecteuler.net/problem=78) from Project E
 
 > There are 7 ways to separate 5 coins into piles (as shown). How about 100 coins?
 
-``` 5 coins
+```
 OOOOO
 OOOO   O
 OOO   OO
@@ -38,7 +38,7 @@ In number theory, it is known as the [partition function](https://en.wikipedia.o
 
 Let $p(n, k)$ be the number of ways to arrange of $n$ coins into piles allowing up to $k$ coins per pile. For example, $p(4, 2)$ is:
 
-```p(4 2)
+```
 OO   OO
 OO   O   O 
 O    O   O   O
@@ -60,7 +60,7 @@ $$p(n, k) = p(n, k-1) + p(n-k, k)$$
 
 To be certain that we understand, let's divide $p(5, 3)$ into these two groups. The first group $p(n, k - 1)$ has all arrangements with piles of size $k - 1 = 2$ or less.
 
-``` p(5 2)
+```
 OO   OO   O
 OO   O   O   O
 O   O   O   O   O 
@@ -68,14 +68,14 @@ O   O   O   O   O
 
 The 2nd group contains one pile of size 3. If we remove it, we are left with $p(2, 2)$.
 
-``` p(2 2)
+```
 000   OO
 000   O   O
 ```
 
 Adding these two counts, we can see that $p(5, 3) = 5$. Let's calculate $p(5, 3)$ recursively now.
 
-{% katex(block=true) %}
+$$
 \begin{aligned}
 p(5, 3) &= p(5, 2) + p(2, 2) \\
         &= p(5, 1) + p(3, 2) + p(2, 2) \\
@@ -84,7 +84,7 @@ p(5, 3) &= p(5, 2) + p(2, 2) \\
         &= 1 + 1 + 1 + 1 + p(0, 2) \\
         &= 4 + p(0, 2)
 \end{aligned}
-{% end %}
+$$
 
 ## What if $n \leq 0$?
 
@@ -124,7 +124,7 @@ fn main() {
 ```
 After about a second, we are greeted with the answer.
 
-``` p(100)
+```
 190569292
 ```
 
@@ -132,13 +132,13 @@ After about a second, we are greeted with the answer.
 
 A lot of values are computed again and again. For instance,
 
-{% katex(block=true) %}
+$$
 \begin{aligned}
 p(5, 5) &= p(5, 4) + p(0, 5) \\
         &= p(5, 3) + p(1, 4) + 1 \\
         &= p(5, 2) + p(2, 3) + \dots
 \end{aligned}
-{% end %}
+$$
 
 If we continue expanding the first 2 terms, we will encounter $p(2, 2)$ twice. It makes sense to use caching a.k.a [memoization](https://en.wikipedia.org/wiki/Memoization) with crates like [cached](https://jonhue.github.io/soco/doc/cached/index.html). With caching, this problem goes from exponential to quadratic time complexity i.e $O(e^{n})$ to $O(n^2)$ &mdash; a gap so huge that calculating $p(1000)$ would shrink from days to under a second.
 

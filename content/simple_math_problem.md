@@ -24,48 +24,45 @@ The answer to this puzzle is so surprising that it has lingered in my mind for d
 
 ## Solution
 
-The class has 99% right-handers. So, the number of right-handed students {% katex(block=false) %}(S_r){% end %} is:
+The class has 99% right-handers. So, the number of right-handed students $(S_r)$ is:
 
-{% katex(block=true) %}
-S_r = 500 \times \frac{99}{100} = 495
-{% end %}
+
+$$S_r = 500 \times \frac{99}{100} = 495$$
 
 The remaining 5 are left-handed.
-{% katex(block=true) %}
-S_l = 5
-{% end %}
 
-Say {% katex(block=false) %}x{% end %} right-handed students left the class. Then the number of right-handed students left is:
+$$S_l = 5$$
 
-{% katex(block=true) %}S_r - x{% end %}
+Say $x$ right-handed students left the class. Then the number of right-handed students left is:
+
+$$S_r - x$$
 
 The total number of students left is:
 
-{% katex(block=true) %}S_r + S_l - x{% end %}
+$$S_r + S_l - x$$
 
 We know that the ratio of these two is 98%.
-{% katex(block=true) %}
-\frac{S_r - x}{S_l + S_r - x} = \frac{98}{100} \\
-{% end %}
 
-When we substitute the values of {% katex(block=false) %}S_l{% end %} and {% katex(block=false) %}S_r{% end %}, we get:
+$$\frac{S_r - x}{S_l + S_r - x} = \frac{98}{100}$$
 
-{% katex(block=true) %}
+When we substitute the values of $S_l$ and $S_r$, we get:
+
+$$
 \begin{aligned}
 \frac{495 - x}{5 + 495 - x} &= \frac{98}{100} \\
 \frac{495 - x}{500 - x} &= \frac{49}{50} \\
 \end{aligned}
-{% end %}
+$$
 
 Cross multiplying,
 
-{% katex(block=true) %}
+$$
 \begin{aligned}
 495 \times 50 - 50x &= 500 \times 49 - 49x \\
 x &= 50 (495 - 490) \\
 x &= 250
 \end{aligned}
-{% end %}
+$$
 
 Let the answer sink in a bit. You have to **remove half of the class** to move the percentage of right-handers by just **one percent** - i.e. from 99% to 98%. How would you make sense of it?
 

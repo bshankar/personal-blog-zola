@@ -25,7 +25,7 @@ I couldn't believe my own answer to this puzzle. After thinking hard to disprove
 >
 > Then, you put the box in your hand on the floor where the old box was. Where is your box now?
 
-{{ img(src="/images/boxes.svg" class="invertible-image") }}
+{{ <img src="/images/boxes.svg" class="invertible-image" /> }}
 
 In this picture, your box is colored. The box that you pulled out is shown with a thick border. Dots indicate that the pattern continues forever.
 
@@ -35,7 +35,7 @@ As insane as this sounds, your box is now infinitely far away.
 
 Let's derive the answer. To keep track, we will assign numbers to the boxes. Your box is 0. The boxes inside will be labeled `1, 2, 3, 4, ...`. You are inside the box -1. We label the outer boxes `-2, -3, -4, ...`. Here's what it looks like:
 
-{{ img(src="/images/boxes_numbered.svg" class="invertible-image") }}
+{{ <img src="/images/boxes_numbered.svg" class="invertible-image" /> }}
 
 Let's use a simple notation to indicate that we can grab box 2 through box 1 (or that 2 is inside 1)
 
@@ -57,7 +57,7 @@ You pulled box 1 into -1, 0 was pulled into -2, -1 was pulled into -3, -2 was pu
 
 And this is the final result. From your perspective, the even numbered boxes including your box are nowhere to be seen! 
 
-{{ img(src="/images/boxes_final.svg" class="invertible-image") }}
+{{ <img src="/images/boxes_final.svg" class="invertible-image" /> }}
 
 We are left with a rather disturbing mystery. Are half of the boxes really gone and when exactly? Can't we just reverse our actions to get them back?
 
@@ -75,7 +75,7 @@ Sometimes it helps to look at a smaller (finite) example. Imagine there are just
 
 The first 2 boxes (-4, -3) are not moved. Both -2 and -3 will be inside -4. -2 has all the even boxes inside and -3 has all the odd boxes inside.
 
-``` End result
+``` 
 [-4] -> [-2]  -> [0]  -> [2]
   ↓  
 [-3] -> [-1] -> [1] -> [3]

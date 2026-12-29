@@ -5,7 +5,7 @@ template = "pages.html"
 title = "About"
 +++
 
-{{ img(src="/images/profile_photo.jpg" alt="A guy wearing a t-shirt in outdoors in nature. The evening sun is falling on him." class="non-invertible-image") }}
+{{<img src="/images/profile_photo.jpg" alt="A guy wearing a t-shirt in outdoors in nature. The evening sun is falling on him." class="non-invertible-image"/>}}
 
 Hello there 👋
 

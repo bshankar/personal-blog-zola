@@ -70,12 +70,12 @@ Maybe we can use these properties to speed up our brute force algorithm? But fir
 
 We are looking for a number $n$ which has the property:
 
-{% katex(block=true) %}
+$$
 \begin{aligned}
 R(n) &= \frac{3}{2}n \\
 2R(n) - 3n &= 0
 \end{aligned}
-{% end %}
+$$
 
 To find a number that almost satisfies this condition, we should minimize the result instead of setting it to zero.
 
@@ -109,7 +109,7 @@ fn find_approximates(limit: u32, eps: u8) -> Vec<BigInt> {
 ```
 Setting $\epsilon = 50$, we find quite a few approximate answers below 100 million.
 
-```Result
+```
 35
 58
 235
@@ -138,7 +138,7 @@ These numbers share a prefix and seem to converging to a solution. This gave me 
 
  Let's write a function `next_guesses` that grows the current guess by a digit while keeping the error less than $\epsilon$. For example: `next_guesses(11)` might output `[116, 117, 118]`. Then we explore the next guesses of these 3 like a tree.
 
-{{ img(src="/images/cyclic_number_search.svg", class="invertible-image") }}
+{{ <img src="/images/cyclic_number_search.svg" class="invertible-image" /> }}
 
 ```rust
 fn next_guesses(n: BigInt, eps: u8) -> Vec<BigInt> {
