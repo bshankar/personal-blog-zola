@@ -1,0 +1,55 @@
+{%- component footer(page, config) %}
+{%- set uglyurls = config.extra.uglyurls | default(value=false) -%}
+{%- if config.extra.search_library %}{%- if config.extra.search_library == "offline" %}{% set uglyurls = true %}{% endif %}{% endif %}
+      {#- prev/next content page nextprev title pagination #}
+      <div class="backlinks">
+        <div>
+          <p>Thank you for hanging on till the end. You're awesome! ❤️</p>
+          <div>Comment via: <span class="rpad"></span>
+            {% if page.extra.comments_link %}
+              <a href="{{ page.extra.comments_link | safe }}" target="_blank" title="Mastodon" rel="me"><i type="Button" class="svg mastodon" title="Mastodon"></i></a>
+              <span class="rpad"></span>
+            {% endif %}
+            <a href="mailto:{{ config.extra.mail }}?subject=[Blog Reply] {{ page.title }}" target="_blank" title="Mail"><i type="Button" class="svg mail" title="Mail"></i></a>
+          </div>
+        </div>
+
+        {% if page.backlinks %}
+          <br />
+
+          <p class="b s120">🔗 Links to this page</p>
+          <div>
+          {% for bl in page.backlinks %}
+            <div>
+              <a href={{ bl.permalink }}>{{ bl.title }}</a>
+            </div>
+          {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      {%- if not config.extra.hide_page_nextprev_titles | default(value=false) %}
+      {%- if page.lower or page.higher %}
+
+      <br />
+      <hr />
+
+      <nav>
+        <div class="navigation">
+          {%- if page.lower %}
+          <div class="b s110"><a href="{{ page.lower.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}">← Prev</a></div>
+          <span>{{ page.lower.title | truncate(length=100) }}</span>
+          {%- endif %}
+        </div>
+        <div class="navigation">
+          {%- if page.higher %}
+          <div class="b s110"><a href="{{ page.higher.permalink | safe }}{%- if uglyurls %}index.html{%- endif %}">Next →</a></div>
+          <span>{{ page.higher.title | truncate(length=100) }}</span>
+          {%- endif %}
+        </div>
+      </nav>
+      <br />
+      <hr />
+      {%- endif %}
+      {%- endif %}
+{%- endcomponent footer %}
