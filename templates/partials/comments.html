@@ -4,7 +4,7 @@
   </button>
 </div>
 
-<script>
+<script {%- if integrity %} integrity="sha256-P9y+6IidKTho7M0Yn4DBCTb710ls6uXGPEdVdMBi1OI=" {% endif %}>
 const commentsBtn = document.getElementById("commentLoader")
 const container = document.getElementById("commentContainer")
 const html = document.querySelector("html")
@@ -34,7 +34,7 @@ commentsBtn.addEventListener("click", () => {
 </script>
 
 <!-- Synchronize Giscus theme with palette -->
-<script>
+<script {%- if integrity %} integrity="sha256-fRwcru1G26VMf8yHCrbUk0I1EOn672YH4y3ypOfSR84=" {% endif %}>
 const toggle_theme_button = document.getElementById("mode")
 
 // toggle theme button press
