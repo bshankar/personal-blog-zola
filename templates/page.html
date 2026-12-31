@@ -26,11 +26,11 @@
 {%- endblock seo -%}
 
 {%- block comments_init %}
-  {%- if config.extra.comment_system == "hyvor" and config.extra.comments?.hyvor %}
+  <!--{%- if config.extra.comment_system == "hyvor" and config.extra.comments?.hyvor %}
   <script defer src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
   {%- elif config.extra.comment_system == "remark42" and config.extra.comments?.remark42 %}
   <script defer src="{{ get_url(path='js/remark42.js', trailing_slash=false) }}"></script>
-  {%- endif %}
+  {%- endif %}-->
 {%- endblock comments_init %}
 
 {%- block content %}
