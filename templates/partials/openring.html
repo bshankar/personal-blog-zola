@@ -9,7 +9,7 @@
       </big>
       <small class="source">
         via <a class="rpad" href="{{ article.source_link }}">{{ article.source_title }}</a>
-        {%- set page_date = article.timestamp | date(format="%B %d, %Y", locale='en-US') -%}
+        {%- set page_date = article.timestamp | date(format="MMMM dd, yyyy", locale='en-US') -%}
         {{ page_date }}
       </small>
     </article>

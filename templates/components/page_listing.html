@@ -1,0 +1,9 @@
+{%- component page_listing(page, config) %}
+{% if page.extra.pinned %}
+{%- set uglyurls = (config.extra.uglyurls or false) -%}
+{%- if config.extra.search_library %}{%- if (config.extra.search_library == "offline" or config.extra.search_library == "offlineflexsearch") %}{%- set uglyurls = true %}{%- endif %}{%- endif %}
+        <div class="tpad">
+          <a href="{{ page.permalink | safe}}{%- if uglyurls %}index.html{%- endif %}">{{ page.title | markdown(inline=true) | safe }}</a>
+        </div>
+{% endif %}
+{%- endcomponent page_listing %}

@@ -75,7 +75,7 @@ The 2nd group contains one pile of size 3. If we remove it, we are left with $p(
 
 Adding these two counts, we can see that $p(5, 3) = 5$. Let's calculate $p(5, 3)$ recursively now.
 
-$$
+{% <katex block={true}> %}
 \begin{aligned}
 p(5, 3) &= p(5, 2) + p(2, 2) \\
         &= p(5, 1) + p(3, 2) + p(2, 2) \\
@@ -84,7 +84,7 @@ p(5, 3) &= p(5, 2) + p(2, 2) \\
         &= 1 + 1 + 1 + 1 + p(0, 2) \\
         &= 4 + p(0, 2)
 \end{aligned}
-$$
+{% </katex> %}
 
 ## What if $n \leq 0$?
 
@@ -132,13 +132,13 @@ After about a second, we are greeted with the answer.
 
 A lot of values are computed again and again. For instance,
 
-$$
+{% <katex block={true}> %}
 \begin{aligned}
 p(5, 5) &= p(5, 4) + p(0, 5) \\
         &= p(5, 3) + p(1, 4) + 1 \\
         &= p(5, 2) + p(2, 3) + \dots
 \end{aligned}
-$$
+{% </katex> %}
 
 If we continue expanding the first 2 terms, we will encounter $p(2, 2)$ twice. It makes sense to use caching a.k.a [memoization](https://en.wikipedia.org/wiki/Memoization) with crates like [cached](https://jonhue.github.io/soco/doc/cached/index.html). With caching, this problem goes from exponential to quadratic time complexity i.e $O(e^{n})$ to $O(n^2)$ &mdash; a gap so huge that calculating $p(1000)$ would shrink from days to under a second.
 

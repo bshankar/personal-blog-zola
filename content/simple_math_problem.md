@@ -47,22 +47,22 @@ $$\frac{S_r - x}{S_l + S_r - x} = \frac{98}{100}$$
 
 When we substitute the values of $S_l$ and $S_r$, we get:
 
-$$
+{% <katex block={true}> %}
 \begin{aligned}
 \frac{495 - x}{5 + 495 - x} &= \frac{98}{100} \\
 \frac{495 - x}{500 - x} &= \frac{49}{50} \\
 \end{aligned}
-$$
+{% </katex> %}
 
 Cross multiplying,
 
-$$
+{% <katex block={true}> %}
 \begin{aligned}
 495 \times 50 - 50x &= 500 \times 49 - 49x \\
 x &= 50 (495 - 490) \\
 x &= 250
 \end{aligned}
-$$
+{% </katex> %}
 
 Let the answer sink in a bit. You have to **remove half of the class** to move the percentage of right-handers by just **one percent** - i.e. from 99% to 98%. How would you make sense of it?
 

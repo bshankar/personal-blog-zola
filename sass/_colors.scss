@@ -33,7 +33,7 @@
   @if $color == "blue" {
     @if $dark {/// Dark Colors
       $cs: dark !default;// color-scheme Variable for scrollbars, required for Chrome.
-      $f1: #ccc !default;// Font Color Primary
+      $f1: #a8b3b9 !default;// Font Color Primary
       $f2: #ddd !default;// Font Color Headers
       $c1: #111 !default;// Background Color Primary
       $c2: #222 !default;// Background Color Secondary
@@ -49,7 +49,7 @@
       @return $result;
     } @else {/// Light Colors
       $cs: light !default;// color-scheme Variable for scrollbars, required for Chrome.
-      $f1: #333 !default;// Font Color Primary
+      $f1: #5d5d5f !default;// Font Color Primary
       $f2: #222 !default;// Font Color Headers
       $c1: #fff !default;// Background Color Primary
       $c2: #eee !default;// Background Color Secondary
@@ -67,7 +67,7 @@
   } @else if $color == "blueshade" {
     @if $dark {/// Dark Colors
       $cs: dark !default;// color-scheme Variable for scrollbars, required for Chrome.
-      $f1: #ccc !default;// Font Color Primary
+      $f1: #a8b3b9 !default;// Font Color Primary
       $f2: #ddd !default;// Font Color Headers
       $c1: #111 !default;// Background Color Primary
       $c2: #123 !default;// Background Color Secondary
@@ -83,7 +83,7 @@
       @return $result;
     } @else {/// Light Colors
       $cs: light !default;// color-scheme Variable for scrollbars, required for Chrome.
-      $f1: #333 !default;// Font Color Primary
+      $f1: #5d5d5f !default;// Font Color Primary
       $f2: #222 !default;// Font Color Headers
       $c1: #fff !default;// Background Color Primary
       $c2: #def !default;// Background Color Secondary
@@ -101,7 +101,7 @@
   } @else {//orange (default)
     @if $dark {/// Dark Colors
       $cs: dark !default;// color-scheme Variable for scrollbars, required for Chrome.
-      $f1: #ccc !default;// Font Color Primary
+      $f1: #a8b3b9 !default;// Font Color Primary
       $f2: #ddd !default;// Font Color Headers
       $c1: #111 !default;// Background Color Primary
       $c2: #222 !default;// Background Color Secondary
@@ -117,7 +117,7 @@
       @return $result;
     } @else {/// Light Colors
       $cs: light !default;// color-scheme Variable for scrollbars, required for Chrome.
-      $f1: #333 !default;// Font Color Primary
+      $f1: #5d5d5f !default;// Font Color Primary
       $f2: #222 !default;// Font Color Headers
       $c1: #fff !default;// Background Color Primary
       $c2: #eee !default;// Background Color Secondary

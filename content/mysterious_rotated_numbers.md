@@ -70,12 +70,12 @@ Maybe we can use these properties to speed up our brute force algorithm? But fir
 
 We are looking for a number $n$ which has the property:
 
-$$
+{% <katex block={true}> %}
 \begin{aligned}
 R(n) &= \frac{3}{2}n \\
 2R(n) - 3n &= 0
 \end{aligned}
-$$
+{% </katex> %}
 
 To find a number that almost satisfies this condition, we should minimize the result instead of setting it to zero.
 

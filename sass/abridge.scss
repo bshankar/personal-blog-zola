@@ -1,4 +1,3 @@
-
 @use "sass:meta";
 @use "sass:list";
 
@@ -165,8 +164,8 @@ $findFont-Code : null !default;
 $fontExt-Main  : null !default;
 $fontExt-Code  : null !default;
 
-$font: Roboto system-ui -apple-system BlinkMacSystemFont "Segoe UI" Oxygen Ubuntu Cantarell "Fira Sans" "Droid Sans" "Helvetica Neue" "Noto Sans" Helvetica Arial sans-serif !default;
-$font-mono: ui-monospace Menlo Monaco Consolas "SF Mono" "Cascadia Mono" "Segoe UI Mono" "DejaVu Sans Mono" "Liberation Mono" "Roboto Mono" "Oxygen Mono" "Ubuntu Monospace" "Ubuntu Mono" "Source Code Pro" "Fira Mono" "Droid Sans Mono" "Courier New" Courier monospace !default;
+$font: Lato Roboto system-ui -apple-system BlinkMacSystemFont "Segoe UI" Oxygen Ubuntu Cantarell "Fira Sans" "Droid Sans" "Helvetica Neue" "Noto Sans" Helvetica Arial sans-serif !default;
+$font-mono: "JetBrains Mono" ui-monospace Menlo Monaco Consolas "SF Mono" "Cascadia Mono" "Segoe UI Mono" "DejaVu Sans Mono" "Liberation Mono" "Roboto Mono" "Oxygen Mono" "Ubuntu Monospace" "Ubuntu Mono" "Source Code Pro" "Fira Mono" "Droid Sans Mono" "Courier New" Courier monospace !default;
 
 /// Enable <header>, <main>, <footer> inside <body> as a container
 $enable-semantic-container: true !default;
@@ -249,7 +248,7 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
   --lh: 1.5; //line-height
   --lhh: 1.2; //line-height headers
   --fw: 400; //font-weight
-  --fh: 700; //font-weight h1-h6
+  --fh: 500; //font-weight h1-h6
 
   // Responsive typography
   @if $enable-responsive-typography {
@@ -476,11 +475,11 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
     line-height: var(--lhh);
   }
   h1 {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
   .site-title {
     color: var(--f2);
-    font-size: 2rem;
+    font-size: 1.75rem;
     font-weight: var(--fh);
     line-height: var(--lhh);
   }
@@ -524,7 +523,7 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
     }
   }
   article {
-    padding: 1rem 0rem;
+    padding: 1rem 0.5rem;
   }
 
   // Abbreviations
@@ -1329,8 +1328,7 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
     ol,ul {
       font-size: 1em;
     }
-    width: 15rem;
-    max-width: 15rem;
+    max-width: 30%;
     margin-left: var(--s1);
     display: none;//hide in mobile view
   }
@@ -1553,4 +1551,36 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
   .z-u { text-decoration: underline; }
   .z-s { text-decoration: line-through; }
   .z-us { text-decoration: underline line-through; }
+}
+
+.webring .articles {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0.5rem;
+}
+
+.webring big a {
+	color: var(--f2);
+}
+
+.webring .article {
+	flex: 1 1 0;
+	display: flex;
+	flex-direction: column;
+	margin: .5rem;
+	padding: .5rem;
+	min-width: 20rem;
+}
+
+.webring .attribution {
+	text-align: right;
+	font-size: .8rem;
+	color: #555;
+}
+
+.backlinks {
+	padding: .5rem 1rem 1rem 1rem;
+	color: var(--h8);
+	background-color: var(--c2);
+	border-radius: var(--br);
 }
