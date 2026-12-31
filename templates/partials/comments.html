@@ -1,3 +1,5 @@
+{%- set integrity = (config.extra.integrity if config.extra.integrity is defined else true) -%}
+
 <div id="commentContainer">
   <button id="commentLoader">
     Load Comments
