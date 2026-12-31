@@ -1584,3 +1584,9 @@ $coderoundhighlight: false !default;//round corners on highlighted code blocks
 	background-color: var(--c2);
 	border-radius: var(--br);
 }
+
+button#commentLoader {
+	padding: 12px;
+	background: var(--cg);
+	color: var(--c1);
+}
