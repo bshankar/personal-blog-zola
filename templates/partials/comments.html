@@ -6,4 +6,4 @@
   </button>
 </div>
 
-<script defer src="{{ get_url(path='js/comments.js', trailing_slash=false, cachebust=true) | safe }}" {%- if integrity %} integrity="sha256-{{ get_hash(path='js/comments.js', sha_type=384, base64=true)}}" {% endif %}>
+<script defer src="{{ get_url(path='js/comments.js', trailing_slash=false, cachebust=true) | safe }}" {%- if integrity %} integrity="sha384-{{ get_hash(path='js/comments.js', sha_type=384, base64=true)}}" {% endif %}>
